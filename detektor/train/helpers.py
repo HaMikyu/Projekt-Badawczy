@@ -1,10 +1,13 @@
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-ESSAYS_DIR = ROOT / "data" / "essays"
+PACKAGE_DIR = Path(__file__).resolve().parents[1]
+PROJECT_DIR = PACKAGE_DIR.parent
+ESSAYS_DIR = PROJECT_DIR / "data" / "essays"
 HUMAN_DIR = ESSAYS_DIR / "human"
 AI_DIR = ESSAYS_DIR / "ai"
+SAMPLES_DIR = ESSAYS_DIR / "samples_review"
+MODELS_DIR = PACKAGE_DIR / "models"
 
 
 def model_slug_to_dir(model_slug: str) -> str:

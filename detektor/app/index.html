@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detektor AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg0: #f3efe6;
+      --bg1: #e7e0d2;
+      --ink: #1c1915;
+      --muted: #6a6358;
+      --line: #cfc5b4;
+      --panel: rgba(255, 252, 246, 0.86);
+      --ai: #b42318;
+      --human: #0f6a46;
+      --unsure: #9a6700;
+      --accent: #245b4a;
+      --shadow: 0 18px 50px rgba(48, 36, 18, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "IBM Plex Sans", sans-serif;
+      background:
+        radial-gradient(1100px 500px at 10% -10%, #fff8ea 0%, transparent 55%),
+        radial-gradient(900px 420px at 100% 0%, #dfece4 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+    }
+
+    .wrap {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 72px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .sub {
+      margin: 10px 0 0;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .status.ready { color: var(--accent); font-weight: 500; }
+
+    #quitBtn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 280px;
+      resize: vertical;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .count { color: var(--muted); font-size: 0.92rem; }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button, .file-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .ghost {
+      background: #efe8da;
+      color: var(--ink);
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #f7fff9;
+    }
+
+    .file-btn { display: inline-flex; align-items: center; background: #efe8da; }
+    .file-btn input { display: none; }
+
+    .error {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8e4e0;
+      color: #7a271a;
+    }
+
+    #results { display: none; margin-top: 22px; }
+
+    .warnings { display: grid; gap: 8px; margin-bottom: 14px; }
+    .warn {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff4d6;
+      color: #6b4e00;
+      border: 1px solid #ead7a2;
+    }
+
+    .verdict {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #fffcf6;
+      box-shadow: var(--shadow);
+    }
+
+    .verdict.ai { border-color: #efb4ae; background: #fff5f3; }
+    .verdict.human { border-color: #9fd0b8; background: #f2fbf6; }
+    .verdict.unsure { border-color: #e5d09a; background: #fff9ec; }
+
+    .tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge.ai { background: #f8d3ce; color: var(--ai); }
+    .badge.human { background: #cdeadc; color: var(--human); }
+    .badge.unsure { background: #f4e3b4; color: var(--unsure); }
+
+    .pct {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e8e0d2;
+      margin: 16px 0 10px;
+    }
+
+    .bar .ai { background: var(--ai); }
+    .bar .human { background: var(--human); }
+
+    .legend {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .note { margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+
+    .stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 252, 246, 0.9);
+      border: 1px solid var(--line);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .stat strong {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 560;
+    }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; }
+      .pct { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Detektor AI</h1>
+        <p class="sub">Lokalny System One na Kev-0.8B. Wklej angielski esej albo wczytaj plik .txt.</p>
+        <div class="status" id="appStatus">Laczenie z serwerem...</div>
+      </div>
+      <button id="quitBtn" type="button">Zamknij</button>
+    </header>
+
+    <section class="panel">
+      <textarea id="textInput" placeholder="Wklej tutaj tekst do analizy..."></textarea>
+      <div class="toolbar">
+        <div class="count" id="liveCount">0 slow</div>
+        <div class="actions">
+          <label class="file-btn ghost">Wczytaj .txt<input type="file" id="fileInput" accept=".txt"></label>
+          <button class="ghost" id="clearBtn" type="button">Wyczysc</button>
+          <button class="primary" id="analyzeBtn" type="button">Analizuj</button>
+        </div>
+      </div>
+      <div class="error" id="errorBox"></div>
+    </section>
+
+    <div id="results">
+      <div class="warnings" id="warningsBox"></div>
+      <div class="verdict" id="verdictCard"></div>
+      <div class="stats" id="statsGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const API = (location.protocol === "http:" || location.protocol === "https:") ? "" : "http://127.0.0.1:8000";
+    const textInput = document.getElementById("textInput");
+    const liveCount = document.getElementById("liveCount");
+    const errorBox = document.getElementById("errorBox");
+    const results = document.getElementById("results");
+    const appStatus = document.getElementById("appStatus");
+
+    function wordsOf(text) {
+      return (text.trim().match(/[A-Za-z0-9']+/g) || []).length;
+    }
+
+    function setStatus(text, ready) {
+      appStatus.textContent = text;
+      appStatus.classList.toggle("ready", !!ready);
+    }
+
+    function showError(msg) {
+      errorBox.style.display = "block";
+      errorBox.textContent = msg;
+    }
+
+    function clearError() {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+    }
+
+    textInput.addEventListener("input", () => {
+      liveCount.textContent = wordsOf(textInput.value) + " slow";
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      textInput.value = "";
+      liveCount.textContent = "0 slow";
+      results.style.display = "none";
+      clearError();
+    });
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        textInput.value = String(reader.result || "");
+        liveCount.textContent = wordsOf(textInput.value) + " slow";
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("quitBtn").addEventListener("click", async () => {
+      try { await fetch(API + "/api/shutdown", { method: "POST" }); } catch (_) {}
+      window.close();
+    });
+
+    function render(data) {
+      document.getElementById("warningsBox").innerHTML = (data.warnings || [])
+        .map(w => `<div class="warn">${w}</div>`).join("");
+
+      const c = data.combined;
+      const kind = (c.label || "UNSURE").toLowerCase();
+      const label = { ai: "AI", human: "CZLOWIEK", unsure: "NIEPEWNE" }[kind] || "NIEPEWNE";
+      const main = kind === "human" ? c.human_percent : c.ai_percent;
+      const card = document.getElementById("verdictCard");
+      card.className = "verdict " + kind;
+      card.innerHTML = `
+        <div class="tag">Werdykt · Kev (System One)</div>
+        <div class="row">
+          <span class="badge ${kind}">${label}</span>
+          <span class="pct">${Number(main).toFixed(1)}%</span>
+        </div>
+        <div class="bar">
+          <div class="ai" style="width:${c.ai_percent}%"></div>
+          <div class="human" style="width:${c.human_percent}%"></div>
+        </div>
+        <div class="legend">
+          <span>AI ${Number(c.ai_percent).toFixed(1)}%</span>
+          <span>Czlowiek ${Number(c.human_percent).toFixed(1)}%</span>
+        </div>
+        <div class="note">${c.source || ""}</div>
+      `;
+
+      const b = data.basic_stats || {};
+      const tiles = [
+        ["Slowa", b.words],
+        ["Unikalne", b.unique_words],
+        ["Zdania", b.sentences],
+        ["Akapity", b.paragraphs],
+        ["Znaki", b.characters],
+        ["Czytanie", (b.reading_time_sec || 0) + " s"],
+      ];
+      document.getElementById("statsGrid").innerHTML = tiles.map(([k, v]) => `
+        <div class="stat"><span>${k}</span><strong>${v ?? "-"}</strong></div>
+      `).join("");
+      results.style.display = "block";
+    }
+
+    async function analyze() {
+      clearError();
+      const text = textInput.value.trim();
+      if (!text) {
+        showError("Wklej najpierw tekst.");
+        return;
+      }
+      const btn = document.getElementById("analyzeBtn");
+      btn.disabled = true;
+      btn.textContent = "Analizuje...";
+      try {
+        const res = await fetch(API + "/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Blad analizy");
+        render(data);
+      } catch (err) {
+        showError(String(err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analizuj";
+      }
+    }
+
+    document.getElementById("analyzeBtn").addEventListener("click", analyze);
+
+    async function pollHealth() {
+      try {
+        const res = await fetch(API + "/api/health");
+        const data = await res.json();
+        if (data.error) {
+          setStatus("Blad ladowania: " + data.error, false);
+          return;
+        }
+        if (!data.ready) {
+          setStatus("Startuje...", false);
+          setTimeout(pollHealth, 700);
+          return;
+        }
+        setStatus(data.kev_loaded ? "Gotowy · Kev zaladowany" : "Gotowy · brak wag Kev", true);
+        try {
+          const es = new EventSource(API + "/api/events");
+          es.onerror = () => {};
+        } catch (_) {}
+      } catch (_) {
+        setStatus("Serwer niedostepny", false);
+        setTimeout(pollHealth, 1000);
+      }
+    }
+
+    pollHealth();
+  </script>
+</body>
+</html>

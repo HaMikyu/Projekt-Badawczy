@@ -1,3 +1,4 @@
+import hashlib
 import re
 import time
 from pathlib import Path
@@ -48,38 +49,23 @@ PROMO_PHRASES = (
     "this essay sample is for you",
 )
 
+SITEMAP_INDEX = "https://studycorgi.com/sitemap.xml"
+MAX_YEAR = 2021
 
-def fetch_html(url, retries=3):
+
+def fetch_html(url, retries=3, sleep=1.0):
     for attempt in range(retries):
         try:
-            response = requests.get(url, headers=HEADERS, timeout=25)
+            response = requests.get(url, headers=HEADERS, timeout=30)
             if response.status_code == 200:
                 return response.text
+            if response.status_code in (403, 429):
+                time.sleep(sleep * (attempt + 2) * 2)
+                continue
         except requests.RequestException:
             pass
-        time.sleep(1 + attempt)
+        time.sleep(sleep * (attempt + 1))
     return None
-
-
-def get_essay_links(list_url):
-    html = fetch_html(list_url)
-    if not html:
-        return []
-    soup = BeautifulSoup(html, "lxml")
-    links = []
-    seen = set()
-    for a in soup.select("article h2 a, article h3 a, h2 a, h3 a"):
-        href = a.get("href")
-        if not href:
-            continue
-        if "studycorgi.com/" not in href:
-            continue
-        if "/year/" in href or "/category/" in href or "/tag/" in href:
-            continue
-        if href not in seen:
-            seen.add(href)
-            links.append(href)
-    return links
 
 
 def clean_text(text):
@@ -114,7 +100,6 @@ def extract_essay_text(html):
         if "toc" in classes:
             toc_index = i
             break
-
     if toc_index != -1:
         children = children[toc_index + 1 :]
 
@@ -129,37 +114,97 @@ def extract_essay_text(html):
             txt = clean_text(child.get_text(" ", strip=True))
             if txt and not is_promo(txt):
                 paragraphs.append(txt)
-
     return title, "\n\n".join(paragraphs)
 
 
 def slug_from_url(url):
     path = urlparse(url).path.strip("/")
     slug = path.split("/")[-1] if path else "essay"
-    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", slug)
-    return slug[:80]
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", slug).strip("_").lower()
+    return slug[:90] or "essay"
 
 
-def save_essay(output_dir, index, url, body):
+def content_hash(text):
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+def existing_slugs(output_dir):
+    found = set()
+    for path in Path(output_dir).glob("*.txt"):
+        name = path.stem.lower()
+        if "_" in name and name.split("_", 1)[0].isdigit():
+            name = name.split("_", 1)[1]
+        found.add(name)
+    return found
+
+
+def year_from_post_sitemap(url):
+    m = re.search(r"sitemap-pt-post-(\d{4})-", url)
+    return int(m.group(1)) if m else None
+
+
+def list_pre2022_post_sitemaps():
+    html = fetch_html(SITEMAP_INDEX)
+    if not html:
+        return []
+    soup = BeautifulSoup(html, "xml")
+    out = []
+    for loc in soup.find_all("loc"):
+        url = loc.text.strip()
+        if "sitemap-pt-post-" not in url:
+            continue
+        year = year_from_post_sitemap(url)
+        if year is not None and year <= MAX_YEAR:
+            out.append(url)
+    return sorted(out)
+
+
+def urls_from_sitemap(sitemap_url):
+    html = fetch_html(sitemap_url)
+    if not html:
+        return []
+    soup = BeautifulSoup(html, "xml")
+    urls = []
+    for loc in soup.find_all("loc"):
+        url = loc.text.strip()
+        path = urlparse(url).path.strip("/")
+        if not path or "/" in path:
+            continue
+        if path.startswith(("year", "category", "tag", "page", "topic", "blog")):
+            continue
+        urls.append(url)
+    return urls
+
+
+def collect_studycorgi_urls():
+    urls = []
+    seen = set()
+    for sm in list_pre2022_post_sitemaps():
+        for url in urls_from_sitemap(sm):
+            if url not in seen:
+                seen.add(url)
+                urls.append(url)
+        time.sleep(0.3)
+    return urls
+
+
+def save_essay(output_dir, slug, body, prefix=""):
+    name = f"{prefix}{slug}.txt" if prefix else f"{slug}.txt"
+    path = Path(output_dir) / name
+    path.write_text(body.strip() + "\n", encoding="utf-8")
+    return path.name
+
+
+def download_single_essay(url, output_dir, known_slugs):
     slug = slug_from_url(url)
-    filename = f"{index:03d}_{slug}.txt"
-    path = Path(output_dir) / filename
-    path.write_text(body, encoding="utf-8")
-    return filename
-
-
-def download_single_essay(index, url, output_dir):
+    if slug in known_slugs:
+        return "skip"
     html = fetch_html(url)
     if not html:
         return None
     title, body = extract_essay_text(html)
-    if len(body.split()) < 30:
+    if len(body.split()) < 80:
         return None
-    filename = save_essay(output_dir, index, url, body)
-    return {
-        "index": index,
-        "filename": filename,
-        "title": title,
-        "url": url,
-        "words": len(body.split()),
-    }
+    save_essay(output_dir, slug, body)
+    known_slugs.add(slug)
+    return slug

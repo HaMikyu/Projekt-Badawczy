@@ -1,6 +1,6 @@
 """Smoke: czy Kev-0.8B dziala lokalnie na esejach z data/essays/human.
 
-    .venv-s1\\Scripts\\python.exe train\\s1\\smoke_kev4bit.py [run]
+    .venv-s1\\Scripts\\python.exe -m detektor.train.s1.smoke_kev4bit [run]
 """
 from pathlib import Path
 import sys
@@ -8,12 +8,12 @@ import time
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from kev.api import SystemOneRequest, to_answers, to_record  # noqa: E402
-from train.helpers import list_human_essays, read_essay  # noqa: E402
-from train.s1.kev4bit import load_kev, memory_report  # noqa: E402
+from detektor.train.helpers import list_human_essays, read_essay  # noqa: E402
+from detektor.train.s1.kev4bit import load_kev, memory_report  # noqa: E402
 
 ESSAY_Q = {
     "ai_generated": {

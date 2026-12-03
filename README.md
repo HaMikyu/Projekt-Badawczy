@@ -1,35 +1,46 @@
 # Projekt badawczy — detekcja tekstu AI
 
-Lokalny detektor oparty o **Kev-0.8B** (open-source System One, Apache-2.0).
-Stary stack (DistilBERT, DeBERTa option-scorer, model statystyczny) zostal usuniety z tree;
-mozna go odzyskac z historii gita.
+Wszystko zwiazane z detektorem siedzi w **`detektor/`**:
 
-## Korpus esejow
+```
+detektor/
+  app/       # UI + serwer lokalny
+  train/     # trening / spike Kev
+  models/    # wagi lokalne (Kev)
+```
+
+Korpus esejow (osobno, bo ciezkie dane):
 
 ```
 data/essays/
   human/                 # ludzie: jeden esej = jeden .txt
-    001_....txt
-  ai/
-    openai__gpt-5.2/     # kazdy model AI = osobny folder
-      0001.txt
-    x-ai__grok-4.7/
-      0001.txt
+  ai/{model_slug}/       # AI: folder na model, jeden esej = jeden .txt
+  samples_review/        # po 1 przykladzie z kazdego zrodla do recznego checku
 ```
 
-`data/` jest w `.gitignore` (tresci lokalnie). Folder `ai/` na razie pusty — dane AI budujemy od zera.
+## Uruchomienie aplikacji
 
-## Kod
+```text
+python detektor/app/server.py
+```
 
-| sciezka | rola |
-|---|---|
-| `app/` | lokalna aplikacja (na razie stub bez wag Kev) |
-| `train/s1/` | spike / smoke / QLoRA pod Kev |
-| `train/helpers.py` | sciezki do `data/essays/` |
-| `train/PLAN_SYSTEM_ONE_OPEN.md` | plan douczenia Kev |
+albo okno WebView2:
 
-## Nastepny krok
+```text
+python detektor/app/desktop.py
+```
 
-1. WSL2 + wagi `jaredpalmer/kev-0.8b`
-2. Generowanie swiezych esejow AI (OpenRouter) do `data/essays/ai/{model}/`
-3. Douczenie LoRA Kev-0.8B
+Build EXE (ląduje w `detektor/app/DetektorAI/`):
+
+```text
+powershell -ExecutionPolicy Bypass -File detektor\app\build_exe.ps1
+```
+
+Docelowy model: lokalny **Kev-0.8B** (System One). Stary DistilBERT / DeBERTa / statystyka usuniete.
+
+## Scraper ludzi
+
+```text
+python scraper/download_essays.py
+python scraper/import_datasets.py
+```

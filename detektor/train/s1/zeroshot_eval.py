@@ -1,6 +1,6 @@
 """Zero-shot Kev na data/essays/human (i opcjonalnie ai/{model}).
 
-    .venv-s1\\Scripts\\python.exe train\\s1\\zeroshot_eval.py [run] [--limit N]
+    .venv-s1\\Scripts\\python.exe -m detektor.train.s1.zeroshot_eval [run] [--limit N]
 """
 from pathlib import Path
 import json
@@ -11,13 +11,13 @@ import numpy as np
 import pandas as pd
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from kev.api import SystemOneRequest, to_record  # noqa: E402
-from train.helpers import list_ai_models, list_human_essays, read_essay  # noqa: E402
-from train.s1.kev4bit import load_kev, memory_report  # noqa: E402
-from train.s1.smoke_kev4bit import ESSAY_Q  # noqa: E402
+from detektor.train.helpers import list_ai_models, list_human_essays, read_essay  # noqa: E402
+from detektor.train.s1.kev4bit import load_kev, memory_report  # noqa: E402
+from detektor.train.s1.smoke_kev4bit import ESSAY_Q  # noqa: E402
 
 MAX_STATE = 8192
 
@@ -84,7 +84,7 @@ def main():
     if "--limit" in args:
         limit = int(args[args.index("--limit") + 1])
 
-    out_dir = ROOT / "train" / "runs" / "s1_spike" / f"zeroshot_{run.replace('/', '_')}"
+    out_dir = ROOT / "detektor" / "train" / "runs" / "s1_spike" / f"zeroshot_{run.replace('/', '_')}"
     out_dir.mkdir(parents=True, exist_ok=True)
     tok, model = load_kev(run)
     print(memory_report())

@@ -1,6 +1,6 @@
 """Faza 0: pamiec i tempo kroku treningu QLoRA Kev-4B na 8 GB (w przod + wstecz + AdamW).
 
-    .venv-s1\\Scripts\\python.exe train\\s1\\spike_train.py [run] [dlugosci, np. 512,1024,2048,3072]
+    .venv-s1\\Scripts\\python.exe -m detektor.train.s1.spike_train [run] [dlugosci]
 
 Kazdy rekord: esej (przyciety do N tokenow) + 1 lub 2 pytania (Noul ai_generated, Choice origin), etykieta znana.
 Postac wierszowa (backbone hybrydowy): kazde pytanie = osobny wiersz stan + galaz, wiec 2 pytania = 2x stan.
@@ -14,12 +14,12 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from kev.api import SystemOneRequest, to_record  # noqa: E402
-from train.s1.kev4bit import load_kev, memory_report  # noqa: E402
-from train.s1.smoke_kev4bit import ESSAY_Q  # noqa: E402
+from detektor.train.s1.kev4bit import load_kev, memory_report  # noqa: E402
+from detektor.train.s1.smoke_kev4bit import ESSAY_Q  # noqa: E402
 
 
 def records(tok, texts, labels, n_tokens, questions):

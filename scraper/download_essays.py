@@ -1,45 +1,46 @@
-import csv
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from helpers import download_single_essay, get_essay_links
+from helpers import collect_studycorgi_urls, download_single_essay, existing_slugs, slug_from_url
 
 
-LIST_URL = "https://studycorgi.com/year/best-essays-of-2021/"
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "essays" / "human"
-MAX_WORKERS = 8
+MAX_WORKERS = 4
 
 
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    links = get_essay_links(LIST_URL)
-    print(f"Znaleziono linkow: {len(links)}")
+    print("Zbieram URL-e StudyCorgi (sitemap, rok <= 2021)...")
+    links = collect_studycorgi_urls()
+    print(f"URL-e: {len(links)}")
 
-    results = []
+    known = existing_slugs(OUTPUT_DIR)
+    todo = [u for u in links if slug_from_url(u) not in known]
+    print(f"Juz mam: {len(known)}, do pobrania: {len(todo)}")
+
+    saved = 0
     failed = 0
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         futures = {
-            executor.submit(download_single_essay, i, url, OUTPUT_DIR): (i, url)
-            for i, url in enumerate(links, start=1)
+            executor.submit(download_single_essay, url, OUTPUT_DIR, known): url
+            for url in todo
         }
         for done_count, future in enumerate(as_completed(futures), start=1):
             item = future.result()
-            if item:
-                results.append(item)
+            if item and item != "skip":
+                saved += 1
             else:
                 failed += 1
-            if done_count % 25 == 0 or done_count == len(links):
-                print(f"Postep: {done_count}/{len(links)} (zapisano: {len(results)}, bledy: {failed})")
+            if done_count % 50 == 0 or done_count == len(todo):
+                print(f"Postep: {done_count}/{len(todo)} (nowe: {saved}, bledy/puste: {failed})")
+            if done_count % 25 == 0:
+                time.sleep(0.4)
 
-    results.sort(key=lambda x: x["index"])
-    index_path = OUTPUT_DIR / "index.csv"
-    with index_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["index", "filename", "title", "url", "words"])
-        writer.writeheader()
-        writer.writerows(results)
-
-    print(f"Zakonczono. Pobrano {len(results)} esejow do: {OUTPUT_DIR}")
+    print(f"Koniec StudyCorgi. Nowe: {saved}, bledy/puste: {failed}")
+    print(f"Folder: {OUTPUT_DIR}")
+    print(f"Razem plikow txt: {len(list(OUTPUT_DIR.glob('*.txt')))}")
 
 
 if __name__ == "__main__":

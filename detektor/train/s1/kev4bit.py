@@ -5,7 +5,7 @@ Tu baza jest kwantyzowana do 4 bitow (QLoRA), a cala reszta - kodowanie zadania 
 wiersze pytan dla warstw Gated DeltaNet (rows_of / _rows_hidden), pointer head i temperatura - pochodzi z Kev,
 wiec odpowiedzi sa liczone dokladnie tym samym algorytmem.
 
-    from train.s1.kev4bit import load_kev
+    from detektor.train.s1.kev4bit import load_kev
     tok, model = load_kev("jaredpalmer/kev-0.8b")
     tok, model = load_kev("jaredpalmer/kev-0.8b", train=True)
 """

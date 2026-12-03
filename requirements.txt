@@ -12,3 +12,8 @@ sentencepiece
 protobuf
 python-dotenv
 requests
+pywebview
+beautifulsoup4
+lxml
+datasets
+pyarrow

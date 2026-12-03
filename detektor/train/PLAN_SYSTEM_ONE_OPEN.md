@@ -3,6 +3,7 @@
 Stan na 03.12.2026. Sprzęt: RTX 3070 Ti 8 GB, 31 GB RAM, Windows 10.
 **Cel modelu: Kev-0.8B** (4B tylko ewentualna próba później).
 Korpus: `data/essays/human/*.txt` oraz `data/essays/ai/{model_slug}/*.txt`.
+Kod detektora: `detektor/{app,train,models}/`.
 Stary DistilBERT / DeBERTa / statistical usunięty z tree (odzysk z gita).
 
 ## 1. Co mamy teraz, a czym jest System One
