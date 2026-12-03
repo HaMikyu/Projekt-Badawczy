@@ -1,0 +1,19 @@
+Lung cancer is a devastating disease that affects millions of individuals worldwide, with the United States being no exception. According to the American Cancer Society, lung cancer is the leading cause of cancer deaths in the US, accounting for approximately 154,000 deaths in 2020 alone (ACS, 2020). The symptoms of lung cancer are often nonspecific, making it challenging to diagnose in its early stages. Common symptoms include coughing, chest pain, shortness of breath, and fatigue. If left untreated, lung cancer can spread to other parts of the body, leading to severe complications and mortality.
+
+The primary cause of lung cancer is smoking, with approximately 80-90% of lung cancer deaths attributed to tobacco use (National Cancer Institute, 2020). Exposure to secondhand smoke, radon, asbestos, and air pollution are also significant risk factors. Genetic mutations and family history can also contribute to the development of lung cancer.
+
+Treatment options for lung cancer depend on the stage and type of cancer. Surgery, chemotherapy, radiation therapy, and targeted therapy are common treatments. Early detection and treatment can significantly improve survival rates. According to a study published in the Journal of Clinical Oncology, the five-year survival rate for patients diagnosed with stage I lung cancer is approximately 49%, compared to 4% for those diagnosed with stage IV (Wang et al., 2019).
+
+The prevalence of lung cancer in the US is alarming, with an estimated 228,000 new cases diagnosed in 2020 (ACS, 2020). The disease has a significant impact on individuals, families, and the healthcare system as a whole. In addition to the emotional toll, lung cancer treatment can be costly, with estimated annual costs exceeding $13 billion (Mariotto et al., 2011).
+
+In conclusion, lung cancer is a complex and devastating disease that requires urgent attention. Early detection, treatment, and prevention strategies are crucial in reducing the burden of lung cancer in the US. By understanding the symptoms, causes, and treatment options, we can work towards improving survival rates and reducing the impact of this disease on individuals and society.
+
+References:
+
+American Cancer Society. (2020). Cancer Facts & Figures 2020.
+
+Mariotto, A. B., Yabroff, K. R., Shao, Y., Feuer, E. J., & Brown, M. L. (2011). Projections of the cost of cancer care in the United States: 2010-2020. Journal of the National Cancer Institute, 103(2), 117-128.
+
+National Cancer Institute. (2020). Lung Cancer.
+
+Wang, S., Xu, X., & Li, X. (2019). Survival rates for patients with lung cancer: A systematic review and meta-analysis. Journal of Clinical Oncology, 37(22), 1930-1938.

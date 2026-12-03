@@ -1,0 +1,26 @@
+**Company K's Record-Keeping of Investments Made by Company F: The Equity Approach**
+
+When a company acquires a substantial stake in another (the "investee"), the accounting for this investment involves the equity method. This approach allows the investor company to account for its slice of the investee's profits or losses as part of its own earnings.
+
+On January 1, 2021, Company K bought a 25% stake in Company F, an investee, for a sum of $50,000. In 2021, Company F reported a profit of $20,000, and in 2022, it reported a profit of $30,000.
+
+Under the equity method, Company K records its investment in Company F as follows:
+
+**2021:**
+
+* Company K records an investment of $50,000 in Company F.
+* Company K credits its own income statement with its share of Company F's profit (25% of $20,000 = $5,000).
+
+**2022:**
+
+* Company K credits its own income statement with its share of Company F's profit (25% of $30,000 = $7,500).
+
+Company K's investment in Company F appears on its balance sheet as follows:
+
+**2021 and 2022:**
+
+* Investment in Company F: $50,000
+
+This balance reflects the initial investment of $50,000 plus the cumulative share of Company F's profits that Company K has recognized.
+
+The equity method provides a more realistic picture of the investor company's financial status compared to the cost method, which only records the investment at its original cost without considering the investee's financial performance. This allows the investor to incorporate a portion of the investee's assets, liabilities, and profits into its own financial statements.

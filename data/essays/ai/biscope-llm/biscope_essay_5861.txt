@@ -1,0 +1,26 @@
+**Company K's Accounting for Investments Made by Company F: The Equity Method**
+
+When a company acquires significant influence over another company (referred to as an investee), it must account for the investment using the equity method. In this method, the investing company (known as the investor) records its share of the investee's net income or loss as an adjustment to its own net income.
+
+Company K acquired a 25% interest in Company F, an investee, on January 1, 2021, for $50,000. Company F reported net income of $20,000 in 2021 and $30,000 in 2022.
+
+Under the equity method, Company K accounts for its investment in Company F as follows:
+
+**2021:**
+
+* Company K records an investment of $50,000 in Company F.
+* Company K records its share of Company F's net income (25% of $20,000 = $5,000) as an increase to its net income.
+
+**2022:**
+
+* Company K records its share of Company F's net income (25% of $30,000 = $7,500) as an increase to its net income.
+
+As a result, Company K's investment in Company F is reflected on its balance sheet as follows:
+
+**2021 and 2022:**
+
+* Investment in Company F: $50,000
+
+This balance represents the initial investment of $50,000 plus the cumulative share of Company F's net income recognized by Company K.
+
+The equity method provides a more accurate representation of the investing company's financial position than the cost method, which simply records the investment at its original cost and does not adjust for the investee's financial performance. It enables the investor to consolidate a portion of the investee's assets, liabilities, and net income into its own financial statements.

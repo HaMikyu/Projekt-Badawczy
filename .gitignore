@@ -31,7 +31,6 @@ DetektorAI.exe
 /build/
 /dist/
 /Detektor AI.lnk
-.env
 *.aux
 *.log
 *.nav

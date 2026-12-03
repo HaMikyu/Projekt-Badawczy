@@ -1,5 +1,7 @@
 # Projekt badawczy — detekcja tekstu AI
 
+Pelny pipeline (ludzie / AI / generacja / trening): **`zadanie.md`**.
+
 Wszystko zwiazane z detektorem siedzi w **`detektor/`**:
 
 ```

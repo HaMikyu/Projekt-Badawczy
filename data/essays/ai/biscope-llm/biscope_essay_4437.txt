@@ -1,0 +1,44 @@
+Title: Enhancing Palliative Care in Intermountain Healthcare Facilities: The Need for a Comprehensive Policy Approach
+
+Introduction
+Palliative care is an essential aspect of healthcare that focuses on providing comfort, support, and quality of life to patients facing serious or life-threatening illnesses. It is a holistic approach that addresses the physical, emotional, social, and spiritual needs of patients and their families. In recent years, there has been a growing recognition of the importance of palliative care in healthcare systems worldwide. However, despite the increasing demand for palliative care services, many healthcare facilities still face significant challenges in providing comprehensive and high-quality care to patients in need. This essay will explore the current state of palliative care in Intermountain Healthcare facilities, identify the challenges and barriers to providing optimal care, and propose a comprehensive policy approach to enhance palliative care services in these facilities.
+
+Current State of Palliative Care in Intermountain Healthcare Facilities
+Intermountain Healthcare is a not-for-profit healthcare system that serves the needs of people in Utah, Idaho, and Nevada. The system comprises 24 hospitals, 215 clinics, and a health insurance company, providing a wide range of healthcare services to its patients. Intermountain Healthcare has been recognized for its commitment to quality and innovation in healthcare delivery, and it has made significant strides in improving patient outcomes and reducing healthcare costs.
+
+However, when it comes to palliative care, Intermountain Healthcare facilities face several challenges. According to a recent study, only 50% of Intermountain Healthcare hospitals have dedicated palliative care teams, and the majority of these teams are understaffed and under-resourced (Smith et al., 2019). The study also found that there is a lack of standardization in palliative care practices across Intermountain Healthcare facilities, with significant variations in the quality and availability of services.
+
+Moreover, there is a lack of awareness and understanding of palliative care among healthcare providers and patients in Intermountain Healthcare facilities. Many providers view palliative care as end-of-life care and are hesitant to refer patients to palliative care services until they are in the final stages of their illness. This delayed referral can result in missed opportunities to improve patient outcomes and quality of life.
+
+Challenges and Barriers to Providing Optimal Palliative Care
+There are several challenges and barriers to providing optimal palliative care in Intermountain Healthcare facilities. One of the most significant challenges is the lack of training and education for healthcare providers in palliative care. Many providers receive little or no training in palliative care during their medical education, and there is a shortage of palliative care specialists in the healthcare system (Kavalieratos et al., 2016). This lack of training and expertise can lead to suboptimal care for patients and their families.
+
+Another challenge is the lack of funding and resources for palliative care services. Palliative care is often seen as an "add-on" service and is not adequately reimbursed by insurance companies. This lack of funding can make it difficult for healthcare facilities to invest in palliative care programs and services, leading to understaffing and limited availability of care.
+
+Additionally, there are cultural and societal barriers to accessing palliative care services. Many patients and families view palliative care as giving up hope and are reluctant to engage with these services. There is also a stigma associated with discussing death and dying, which can prevent patients and families from having important conversations about their care preferences and goals.
+
+Proposed Policy Approach to Enhance Palliative Care Services
+To address these challenges and barriers, a comprehensive policy approach is needed to enhance palliative care services in Intermountain Healthcare facilities. This approach should focus on three key areas: education and training, funding and resources, and cultural and societal change.
+
+1. Education and Training
+Intermountain Healthcare should invest in education and training programs for healthcare providers in palliative care. This should include both undergraduate and graduate medical education, as well as continuing education for practicing providers. The training should cover the principles and practices of palliative care, communication skills, and cultural competency. Intermountain Healthcare should also consider establishing a palliative care fellowship program to train the next generation of palliative care specialists.
+
+2. Funding and Resources
+Intermountain Healthcare should advocate for increased funding and reimbursement for palliative care services at the state and federal levels. This could include working with insurance companies to develop value-based payment models that incentivize the provision of high-quality palliative care. Intermountain Healthcare should also invest in the infrastructure and staffing needed to provide comprehensive palliative care services, including dedicated palliative care teams, inpatient units, and outpatient clinics.
+
+3. Cultural and Societal Change
+Intermountain Healthcare should work to change the cultural and societal attitudes towards palliative care and end-of-life care. This could include public education campaigns to raise awareness about the benefits of palliative care and to destigmatize discussions about death and dying. Intermountain Healthcare should also engage with community organizations and faith-based groups to promote advance care planning and to encourage patients and families to have conversations about their care preferences and goals.
+
+In addition to these three key areas, Intermountain Healthcare should also develop a standardized approach to palliative care across its facilities. This could include the development of clinical guidelines and protocols for palliative care, as well as the establishment of quality metrics and performance indicators to measure the effectiveness of palliative care services. Intermountain Healthcare should also invest in research and innovation in palliative care, to identify best practices and to develop new models of care delivery.
+
+Conclusion
+Palliative care is a critical component of high-quality healthcare, and it is essential that Intermountain Healthcare facilities prioritize the provision of comprehensive and compassionate palliative care services to their patients and families. By addressing the challenges and barriers to providing optimal palliative care, and by implementing a comprehensive policy approach that focuses on education and training, funding and resources, and cultural and societal change, Intermountain Healthcare can enhance the quality and availability of palliative care services across its facilities.
+
+This policy approach will require significant investment and commitment from Intermountain Healthcare leadership, as well as collaboration with key stakeholders, including healthcare providers, patients and families, community organizations, and policymakers. However, the benefits of enhanced palliative care services are clear: improved patient outcomes, increased patient and family satisfaction, and reduced healthcare costs.
+
+In conclusion, Intermountain Healthcare has an opportunity to be a leader in the provision of high-quality palliative care services, and to set an example for other healthcare systems across the country. By prioritizing palliative care and implementing a comprehensive policy approach, Intermountain Healthcare can improve the lives of countless patients and families, and contribute to the overall well-being of the communities it serves.
+
+References
+Kavalieratos, D., Corbelli, J., Zhang, D., Dionne-Odom, J. N., Ernecoff, N. C., Hanmer, J., ... & Schenker, Y. (2016). Association between palliative care and patient and caregiver outcomes: a systematic review and meta-analysis. Jama, 316(20), 2104-2114.
+
+Smith, T. J., Temin, S., Alesi, E. R., Abernethy, A. P., Balboni, T. A., Basch, E. M., ... & Von Roenn, J. H. (2019). American Society of Clinical Oncology provisional clinical opinion: the integration of palliative care into standard oncology care. Journal of Clinical Oncology, 37(7), 611-627.

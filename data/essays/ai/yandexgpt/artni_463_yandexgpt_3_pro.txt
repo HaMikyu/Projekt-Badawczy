@@ -1,0 +1,23 @@
+**Intraoperative Hypotension: Causes, Effects, and Prevention**
+
+Intraoperative hypotension is a common complication in non-cardiac surgery and can significantly increase the risk of postoperative complications and mortality. It is defined as a decrease in mean arterial pressure (MAP) below 60 mmHg or a reduction of 20% or more from baseline. Intraoperative hypotension can be caused by a variety of factors, such as:
+
+* Anesthetic medications that reduce blood pressure
+* Blood loss
+* Fluid shifts
+* Autonomic nervous system dysfunction
+
+These factors can affect blood pressure at the cellular and receptor level in different ways. For example, anesthetic medications can cause vasodilation, which reduces systemic vascular resistance and blood pressure. Blood loss can reduce the total blood volume, which also reduces blood pressure. Fluid shifts can cause hypovolemia, which can also reduce blood pressure. Autonomic nervous system dysfunction can cause sympathetic inhibition, which can reduce blood pressure.
+
+Intraoperative hypotension contributes to postoperative complications by reducing tissue perfusion, which can lead to tissue ischemia, organ dysfunction, and even death. Intraoperative hypotension has been associated with increased rates of mortality, acute kidney injury, and myocardial injury after non-cardiac surgery.
+
+Risk factors for intraoperative hypotension include advanced age, history of hypotensive episodes, emergency surgery, and vulnerability to tissue ischemia. Advanced age can increase the risk of intraoperative hypotension due to decreased cardiovascular reserve. History of hypotensive episodes can increase the risk of intraoperative hypotension due to preexisting cardiovascular dysfunction. Emergency surgery can increase the risk of intraoperative hypotension due to uncontrolled bleeding, fluid shifts, and autonomic nervous system dysfunction. Vulnerability to tissue ischemia can increase the risk of intraoperative hypotension due to reduced oxygen delivery to tissues.
+
+Healthcare professionals can manage and prevent intraoperative hypotension by:
+
+* Monitoring MAP closely
+* Maintaining adequate fluid volume
+* Administering vasopressors as needed
+* Avoiding anesthetic medications that cause vasodilation
+
+Advanced age, history of hypotensive episodes, emergency surgery, and vulnerability to tissue ischemia are all risk factors for intraoperative hypotension. Healthcare professionals can better manage and prevent intraoperative hypotension in patients undergoing non-cardiac surgery by monitoring MAP closely, maintaining adequate fluid volume, administering vasopressors as needed, and avoiding anesthetic medications that cause vasodilation. Further research is needed on the pathophysiology of intraoperative hypotension and its treatment and perioperative management.

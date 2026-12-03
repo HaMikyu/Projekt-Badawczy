@@ -1,0 +1,7 @@
+Graphs are a powerful tool for presenting data in articles and making it easier to understand. They help readers quickly grasp trends, patterns, and relationships between different variables. In the article "How the pandemic has affected weddings" published in the New York Times, bar charts are used to illustrate the impact of the pandemic on wedding planning and attendance.
+
+Bar charts are a type of graph that uses bars to represent the frequency or magnitude of a variable. In this article, the bar chart is used to show the number of weddings planned in each month during the pandemic. The height of the bars represents the number of weddings, and the x-axis represents the months. This allows readers to see at a glance how the number of weddings has changed over time.
+
+Another bar chart in the article shows the percentage of weddings that were postponed or canceled due to the pandemic. This chart helps readers understand the extent of the impact of the pandemic on weddings. It also allows readers to compare the impact of the pandemic on different regions or countries.
+
+The use of bar charts in this article makes it easy for readers to understand the data and draw conclusions. They provide a clear and concise representation of the data, which is essential for articles that aim to inform and educate readers. Bar charts are a valuable tool for journalists and researchers who want to communicate complex data in a way that is easy to understand.

@@ -1,0 +1,20 @@
+Amazon's Treatment of Workers: An Essay on Job Dissatisfaction and Turnover
+
+Amazon, one of the world's largest retailers and e-commerce businesses, has faced significant scrutiny in recent years due to its controversial approach to worker treatment, sparking debates about ethical employment practices. The issues surrounding job dissatisfaction and high turnover rates among Amazon's vast warehouse workforce have attracted the attention of the media, researchers, and advocacy groups, prompting an important discussion about motivational strategies and employee retention.
+
+Amazon's demanding work culture, characterized by high productivity expectations and intense performance monitoring, has been associated with worker exhaustion and dissatisfaction. The company's relentless focus on efficiency and cost-cutting has led to accusations of inadequate break times, uncomfortable working environments, and unreasonable performance targets, resulting in a high-stress environment that takes a toll on employee morale and well-being.
+
+To address these issues, Amazon could benefit from adopting more conservative motivation frameworks that emphasize the human aspect of the workforce. While Amazon has been innovative in its technological advancements and process optimization, its people management strategies seem to lag, with many employees feeling like "cogs in a machine." 
+
+A potential solution lies in applying self-determination theory (Deci & Ryan, 1985), which underscores the importance of autonomy, competence, and relatedness for fostering intrinsic motivation. Amazon could offer greater autonomy to employees by allowing more flexible schedules, involving them in decision-making processes, and promoting a sense of ownership over their tasks, which could lead to increased job satisfaction and commitment (Baard, Deci & Ryan, 2004). 
+
+Additionally, more could be done to enhance employees' feelings of competence through robust training and development programs, and by providing more realistic performance goals. Finally, creating an environment that fosters positive social connections and a sense of community within warehouses could address the issue of relatedness, further enhancing employee motivation and decreasing turnover rates (Kuslu, 2017).
+
+In conclusion, Amazon's controversial treatment of its workers warrants attention, and a shift towards more conservative motivational frameworks could offer a viable solution to retention issues. 
+
+References: 
+Baard, P. P., Deci, E. L., & Ryan, R. M. (2004). Intrinsic Need Satisfaction: A Motivational Basis for Performance in Two Work Settings. Journal of Applied Social Psychology, 34(10), 2045–2068. 
+
+Deci, E. L., & Ryan, R.erior, M. J. (1985). ed. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and health. American Psychologist, 55(1), 68–78. 
+
+Kuslu, H. (2017). The impacts of self-determination theory on employee motivation. Journal of Management and Sustainability, 7(2), 49-62.

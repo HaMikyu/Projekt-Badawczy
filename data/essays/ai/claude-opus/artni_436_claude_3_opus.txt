@@ -1,0 +1,38 @@
+In recent years, McDonald's, one of the world's largest fast-food chains, has found itself embroiled in legal battles stemming from the actions of its former CEO, Steve Easterbrook, and the subsequent shareholder lawsuit against the corporation. These cases highlight the critical importance of thorough employee vetting and the potential consequences of negligent recruitment and retention practices. This essay will analyze the McDonald's lawsuits, discuss the implications of failing to properly screen employees, and explore how such negligence can lead to legal accountability, drawing upon relevant research studies to support the analysis.
+
+In 2019, McDonald's fired its then-CEO, Steve Easterbrook, after discovering that he had engaged in a consensual relationship with an employee, violating company policy. However, further investigation revealed that Easterbrook had lied to the board and destroyed evidence related to multiple inappropriate relationships with subordinates. In response, McDonald's filed a lawsuit against Easterbrook in 2020, seeking to recover his severance package, which was estimated to be worth over $40 million (Haselton, 2020).
+
+Following the revelations about Easterbrook's misconduct, a group of McDonald's shareholders filed a lawsuit against the corporation in 2021, alleging that the company had failed to properly investigate Easterbrook's behavior and had ignored red flags regarding his conduct (Haddon, 2021). The shareholder lawsuit accused McDonald's of negligent recruitment and retention, arguing that the company's failure to thoroughly vet Easterbrook before hiring him and its lack of oversight during his tenure had led to significant financial and reputational damage.
+
+The McDonald's lawsuits underscore the critical role that thorough employee vetting plays in mitigating the risks associated with negligent recruitment and retention. Research has shown that inadequate pre-employment screening can lead to a range of negative outcomes, including increased turnover, decreased productivity, and a higher likelihood of workplace misconduct (Adler, 1993; Hornsby & Kuratko, 2003). In a study of the hospitality industry, Tepeci and Bartlett (2002) found that organizations with more rigorous selection processes experienced lower levels of employee deviance and higher levels of organizational commitment.
+
+Moreover, the failure to properly screen employees can expose companies to significant legal liability. In the case of negligent hiring, employers can be held liable for the actions of their employees if they knew or should have known that the employee posed a risk to others (Connerley et al., 2001). Similarly, negligent retention occurs when an employer fails to take appropriate action against an employee who has demonstrated problematic behavior, such as harassment or discrimination (Woska, 2007). By failing to address such issues promptly, companies can face costly legal battles and damage to their reputation.
+
+The potential consequences of negligent recruitment and retention practices extend beyond legal liability. Research has demonstrated that workplace misconduct can have a profound impact on employee morale, job satisfaction, and organizational commitment (Hershcovis et al., 2007; Robinson & Bennett, 1995). In a study of employee theft, Greenberg (1990) found that employees who perceived their organization as unjust or unethical were more likely to engage in deviant behavior. Thus, failing to properly screen and monitor employees can contribute to a toxic work environment that undermines employee well-being and organizational performance.
+
+To mitigate the risks associated with negligent recruitment and retention, companies must prioritize thorough employee vetting processes. This includes conducting comprehensive background checks, verifying employment history and educational credentials, and assessing candidates' fit with organizational values and culture (Hornsby & Kuratko, 2003). Furthermore, organizations should establish clear policies and procedures for addressing employee misconduct and ensure that these policies are consistently enforced (Woska, 2007).
+
+The McDonald's lawsuits serve as a stark reminder of the importance of vigilant employee screening and monitoring practices. By failing to thoroughly vet its former CEO and address red flags regarding his conduct, McDonald's exposed itself to significant legal liability and reputational damage. As the shareholder lawsuit against the corporation demonstrates, negligent recruitment and retention practices can have far-reaching consequences that extend beyond the actions of a single employee.
+
+To avoid similar pitfalls, organizations must prioritize robust employee vetting processes and establish a culture of accountability and ethical conduct. By doing so, companies can not only mitigate the risks associated with negligent hiring and retention but also foster a work environment that promotes employee well-being and organizational success. As the McDonald's case illustrates, the stakes are high, and the consequences of failing to act with due diligence can be severe.
+
+References:
+Adler, R. S. (1993). Preemployment screening: Balancing the rights of the individual and the workplace. Journal of Business Ethics, 12(6), 481-489.
+
+Connerley, M. L., Arvey, R. D., & Bernardy, C. J. (2001). Criminal background checks for prospective and current employees: Current practices among municipal agencies. Public Personnel Management, 30(2), 173-183.
+
+Greenberg, J. (1990). Employee theft as a reaction to underpayment inequity: The hidden cost of pay cuts. Journal of Applied Psychology, 75(5), 561-568.
+
+Haddon, H. (2021, February 24). McDonald's faces shareholder lawsuit over ex-CEO's alleged misconduct. The Wall Street Journal. https://www.wsj.com/articles/mcdonalds-faces-shareholder-lawsuit-over-ex-ceos-alleged-misconduct-11614187600
+
+Haselton, T. (2020, August 10). McDonald's sues former CEO Easterbrook, alleges he lied about relationships he had with workers. CNBC. https://www.cnbc.com/2020/08/10/mcdonalds-sues-former-ceo-easterbrook-alleges-he-lied-about-relationships-he-had-with-workers.html
+
+Hershcovis, M. S., Turner, N., Barling, J., Arnold, K. A., Dupré, K. E., Inness, M., LeBlanc, M. M., & Sivanathan, N. (2007). Predicting workplace aggression: A meta-analysis. Journal of Applied Psychology, 92(1), 228-238.
+
+Hornsby, J. S., & Kuratko, D. F. (2003). Human resource management in U.S. small businesses: A replication and extension. Journal of Developmental Entrepreneurship, 8(1), 73-92.
+
+Robinson, S. L., & Bennett, R. J. (1995). A typology of deviant workplace behaviors: A multidimensional scaling study. Academy of Management Journal, 38(2), 555-572.
+
+Tepeci, M., & Bartlett, A. B. (2002). The hospitality industry culture profile: A measure of individual values, organizational culture, and person-organization fit as predictors of job satisfaction and behavioral intentions. International Journal of Hospitality Management, 21(2), 151-170.
+
+Woska, W. J. (2007). Legal issues for HR professionals: Reference checking/background investigations. Public Personnel Management, 36(1), 79-89.

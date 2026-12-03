@@ -1,0 +1,20 @@
+Lung cancer is a devastating disease that affects a significant portion of the population in the United States. According to the American Cancer Society, lung cancer is the leading cause of cancer-related deaths in both men and women, with an estimated 131,880 deaths in 2021 alone (American Cancer Society, 2021). This essay will analyze the symptoms, potential causes, and treatment options for lung cancer, as well as its prevalence and impact on individuals in the United States.
+
+Symptoms of lung cancer can vary depending on the stage and location of the tumor. Common symptoms include persistent cough, chest pain, shortness of breath, wheezing, and coughing up blood (Mayo Clinic, 2021). In some cases, lung cancer may not present any symptoms until the disease has progressed to an advanced stage, making early detection crucial for successful treatment.
+
+The primary cause of lung cancer is smoking, with cigarette smoking accounting for approximately 80-90% of lung cancer cases (American Lung Association, 2021). Other potential causes include exposure to secondhand smoke, radon gas, asbestos, and air pollution. Genetic factors may also play a role in the development of lung cancer, particularly in non-smokers (National Cancer Institute, 2021).
+
+Treatment options for lung cancer depend on the stage and type of cancer, as well as the patient's overall health. Surgery, radiation therapy, and chemotherapy are common treatments for early-stage lung cancer, while targeted therapy and immunotherapy may be used for advanced-stage cancer (American Cancer Society, 2021). In some cases, a combination of treatments may be necessary to effectively combat the disease.
+
+The prevalence of lung cancer in the United States is significant, with an estimated 235,760 new cases diagnosed in 2021 (American Cancer Society, 2021). Lung cancer not only impacts the individual diagnosed but also their loved ones, as it can lead to financial burden, emotional distress, and a decreased quality of life.
+
+In conclusion, lung cancer is a severe disease that affects a substantial portion of the population in the United States. By understanding the symptoms, potential causes, and treatment options, as well as the prevalence and impact of lung cancer, we can work towards improving early detection, prevention, and treatment strategies to combat this devastating disease.
+
+References:
+American Cancer Society. (2021). Key statistics for lung cancer. https://www.cancer.org/cancer/lung-cancer/about/key-statistics.html
+
+American Lung Association. (2021). Lung cancer causes and risk factors. https://www.lung.org/lung-health-diseases/lung-disease-lookup/lung-cancer/basics/lung-cancer-causes-and-risk-factors
+
+Mayo Clinic. (2021). Lung cancer. https://www.mayoclinic.org/diseases-conditions/lung-cancer/symptoms-causes/syc-20374620
+
+National Cancer Institute. (2021). Lung cancer prevention (PDQ®)–Health professional version. https://www.cancer.gov/types/lung/hp/lung-prevention-pdq

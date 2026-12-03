@@ -1,0 +1,11 @@
+Kantian ethics, developed by the philosopher Immanuel Kant, center around the notion of duty and the belief that one should act based on a sense of obligation. This approach stands in contrast to consequentialist views, which prioritize the outcomes of actions. Kant proposed a set of moral laws that he believed should be universally followed, and these form the basis of his ethical theory.
+
+Central to Kantian ethics is the concept of the categorical imperative, which dictates that people should always act according to principles that they wish to be universal laws. This means that the morality of an action is not dependent on the context or the consequences, but solely on whether it aligns with a universal moral law. 
+
+For example, consider the principle of "do not lie." According to Kantian ethics, this principle should be followed universally, regardless of the situation. Lying, according to Kant, would be breaking a universal moral law, and thus, it would be immoral in all circumstances. 
+
+The challenge, however, arises when universal morality conflicts with subjective circumstances. Kant's non-consequentialist stance means that the outcomes of actions are not taken into account when determining their morality. This leads to potential dilemmas where following a universal moral law may result in negative consequences in specific situations.
+
+For instance, consider a scenario where a friend asks whether their new outfit is attractive, and the response might hurt their feelings. In such a case, the universal principle of "do not lie" conflicts with the subjective circumstance of not wanting to offend a friend. Kant's ethics would dictate that honesty should prevail, regardless of the potential negative outcome. 
+
+This conflict between universal morality and subjective circumstances is a key aspect of Kantian ethics that has sparked much debate and criticism. Yet, despite this challenge, Kantian ethics offer a clear framework for moral decision-making, emphasizing the importance of duty and universal laws over individual consequences.
