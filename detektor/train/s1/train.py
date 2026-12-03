@@ -14,6 +14,7 @@ from detektor.train.helpers import (
     RUNS_DIR,
     corpus_counts,
     ensure_kev_on_path,
+    gpu_callback,
     load_essay_rows,
 )
 from detektor.train.s1.datamodule import EssayDataModule
@@ -66,6 +67,10 @@ def main():
         save_top_k=1,
     )
     early = EarlyStopping(monitor="val_loss", mode="min", patience=2)
+    cbs = [ckpt_cb, early]
+    gcb = gpu_callback()
+    if gcb is not None:
+        cbs.append(gcb)
 
     trainer = L.Trainer(
         default_root_dir=str(out_dir),
@@ -78,7 +83,7 @@ def main():
         log_every_n_steps=5,
         limit_train_batches=LIMIT_TRAIN,
         limit_val_batches=LIMIT_VAL,
-        callbacks=[ckpt_cb, early],
+        callbacks=cbs,
         enable_checkpointing=True,
     )
 

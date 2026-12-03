@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from kev.api import SystemOneRequest, to_record  # noqa: E402
+from detektor.train.helpers import gpu_tick  # noqa: E402
 from detektor.train.s1.kev4bit import load_kev, memory_report  # noqa: E402
 from detektor.train.s1.smoke_kev4bit import ESSAY_Q  # noqa: E402
 
@@ -68,6 +69,7 @@ def main():
                 torch.cuda.synchronize(); t = time.time(); toks = 0
                 for r in recs:
                     _, k = step(model, tok, opt, [r]); toks += k
+                    gpu_tick()
                 torch.cuda.synchronize(); dt = (time.time() - t) / len(recs)
                 peak = torch.cuda.max_memory_allocated() / 2**30
                 res = {"state_tokens": n, "questions": len(qs), "s_per_record": round(dt, 2),

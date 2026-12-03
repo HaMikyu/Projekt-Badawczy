@@ -11,7 +11,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
-from detektor.train.helpers import ensure_kev_on_path, list_human_essays, read_essay  # noqa: E402
+from detektor.train.helpers import ensure_kev_on_path, gpu_tick, list_human_essays, read_essay  # noqa: E402
 
 ensure_kev_on_path()
 
@@ -42,6 +42,7 @@ def main():
         ans = to_answers([p.tolist() for p in probs], meta)
         print(f"{path.name} tokeny={enc['state_tokens']:5d} czas={time.time() - t:5.2f} s "
               f"noul={ans['ai_generated']['noul']:.3f} origin={ans['origin']['probabilities']}", flush=True)
+        gpu_tick()
     print(memory_report("szczyt"), flush=True)
 
 

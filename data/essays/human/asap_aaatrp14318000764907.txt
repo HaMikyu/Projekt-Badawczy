@@ -1,9 +1,0 @@
-In my opinion I believe Facial Action Coding is valuable. You can look at a picture or a person based off there facial expression and conclude what there emotion is. It might not necessarily be accurate but you'll be pretty close to right, but now you have the technology to be accurate. A persons face changes depending on how they feel and most people are able to detect what that emotion is whether its sad, mad, happy, etc.
-
-Dr. Paul Eckman creator of the Facial Action Coding system (FACS) classified six basic emotions which is happiness, suprise, anger, disgust, fear, and sadness. FACS is a computer process that constructs a 3-D computer model of the face and all forty four major muscles.
-
-Professor Thomas Huang of Beckaman Institute, in collaboration with his collague Proffesor Nicu Sebe University of Amsterdam, are experts at developing better ways for humans and computers to communicate. They rely on Dr. Paul Eckmans creation using video imagery the new emotion-recognition software tracks facial movements in a real face or painted face like Mona Lisa By: Leonardo Da Vinci.
-
-Like taking a test at the end of the year Istep+ or Nwea can determine how much knowledge your brain has took in and if you are able to pass and further your education or if your incapable of taking in information in a classroom.
-
-As stated before i think the work being put in by these Proffesors and Dr. Paul Eckman is very valuable and should be taken into consideration as usable to determine facial expressions because of the statistics being provided in the article and the credibility of these men. Thats why i think the Facial Action Coding computer process is valuable.

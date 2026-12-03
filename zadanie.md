@@ -5,7 +5,7 @@ git pull
 pip install -r requirements.txt
 ```
 
-Dane:
+Dane (lokalnie, **nie w gicie** — pobierasz skryptami):
 ```text
 data/essays/human/*.txt
 data/essays/ai/<model>/*.txt
@@ -43,10 +43,14 @@ Bez generowania przez API — tylko gotowe dane z internetu.
 
 ## 3. Trening Kev-0.8B
 
+Zasady GPU (Parsec / 6 GB / ~60% duty): `GPU/gpu.md`. Ogranicznik wlacza sie sam przy treningu.
+
 Raz (klon vendora):
 ```text
 git clone --depth 1 https://github.com/jaredpalmer/kev.git detektor/vendor/kev
 ```
+
+Przed startem: jedno zadanie GPU (`nvidia-smi`).
 
 Trening:
 ```text
@@ -61,3 +65,4 @@ Adapter: `detektor/models/kev-0.8b-essay/`.
 ## Kolejnosc
 
 1 -> 2 -> 3
+

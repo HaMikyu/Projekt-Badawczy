@@ -14,10 +14,32 @@ MODELS_DIR = PACKAGE_DIR / "models"
 VENDOR_KEV = PACKAGE_DIR / "vendor" / "kev"
 RUNS_DIR = Path(__file__).resolve().parent / "runs"
 
+if str(PROJECT_DIR) not in sys.path:
+    sys.path.insert(0, str(PROJECT_DIR))
+
+try:
+    import GPU.gpu as gpu
+
+    gpu.install()
+except Exception:
+    gpu = None
+
 
 def ensure_kev_on_path():
     if VENDOR_KEV.is_dir() and str(VENDOR_KEV) not in sys.path:
         sys.path.insert(0, str(VENDOR_KEV))
+
+
+def gpu_tick():
+    if gpu is not None:
+        gpu.tick()
+
+
+def gpu_callback():
+    if gpu is None:
+        return None
+    return gpu.callback()
+
 
 
 def model_slug_to_dir(model_slug: str) -> str:

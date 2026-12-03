@@ -11,7 +11,7 @@ detektor/
   models/    # wagi lokalne (Kev)
 ```
 
-Korpus esejow (osobno, bo ciezkie dane):
+Korpus esejow (**poza gitem**, sciagany skryptami — patrz `zadanie.md`):
 
 ```
 data/essays/
@@ -52,9 +52,12 @@ python scraper/import_datasets.py
 Wymaga `data/essays/human/*.txt` oraz `data/essays/ai/<model>/*.txt`, GPU i paczki z `requirements.txt`.
 Kev klonujemy do `detektor/vendor/kev` (raz).
 
+Zasady uzycia karty (Parsec, limit 6 GB, ~60% duty): **`GPU/gpu.md`**. Pakiet `GPU` wlacza ogranicznik przy imporcie / treningu.
+
 ```text
 git clone --depth 1 https://github.com/jaredpalmer/kev.git detektor/vendor/kev
 python -m detektor.train.s1.train
 ```
 
 Adapter trafia do `detektor/models/kev-0.8b-essay/`.
+

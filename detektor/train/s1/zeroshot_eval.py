@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from kev.api import SystemOneRequest, to_record  # noqa: E402
-from detektor.train.helpers import list_ai_models, list_human_essays, read_essay  # noqa: E402
+from detektor.train.helpers import gpu_tick, list_ai_models, list_human_essays, read_essay  # noqa: E402
 from detektor.train.s1.kev4bit import load_kev, memory_report  # noqa: E402
 from detektor.train.s1.smoke_kev4bit import ESSAY_Q  # noqa: E402
 
@@ -69,6 +69,7 @@ def score_df(tok, model, df, out_csv):
         p = float(out["ai_generated"][True])
         rows.append({"i": i, "p": p, "state_tokens": int(enc["state_tokens"]), "truncated": int(truncated), "sec": time.time() - t})
         pd.DataFrame(rows).to_csv(out_csv, index=False)
+        gpu_tick()
         if (i + 1) % 10 == 0:
             print(f"  {i + 1}/{len(df)} mean_p={np.mean([r['p'] for r in rows]):.3f}")
     return pd.DataFrame(rows)
