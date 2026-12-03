@@ -5,8 +5,6 @@ git pull
 pip install -r requirements.txt
 ```
 
-Klucz OpenRouter jest w `.env` (`OPENROUTER_API_KEY`).
-
 Dane:
 ```text
 data/essays/human/*.txt
@@ -31,7 +29,7 @@ python scraper/download_essays.py
 
 ---
 
-## 2. Pobranie gotowych esejow AI (bez generacji)
+## 2. Pobranie gotowych esejow AI
 
 Z HuggingFace / publicznych korpusow, rozrzuca do `data/essays/ai/<model>/`:
 
@@ -39,22 +37,11 @@ Z HuggingFace / publicznych korpusow, rozrzuca do `data/essays/ai/<model>/`:
 python generator/import_ai_datasets.py
 ```
 
----
-
-## 3. Generacja esejow AI (OpenRouter) — oszczednie
-
-Nie generuj GPT/Claude/Llamy itd. — to juz jest w kroku 2.
-OpenRouter tylko na braki: **Grok** + **Gemini Flash** (aktualne ID w `generator/helpers.py`).
-Limit: `PER_MODEL = 50` na model w `generator/generate_essays.py`.
-Stan wznowienia: `generator/state/`.
-
-```text
-python generator/generate_essays.py
-```
+Bez generowania przez API — tylko gotowe dane z internetu.
 
 ---
 
-## 4. Trening Kev-0.8B
+## 3. Trening Kev-0.8B
 
 Raz (klon vendora):
 ```text
@@ -73,4 +60,4 @@ Adapter: `detektor/models/kev-0.8b-essay/`.
 
 ## Kolejnosc
 
-1 -> 2 -> (opcjonalnie 3) -> 4
+1 -> 2 -> 3
