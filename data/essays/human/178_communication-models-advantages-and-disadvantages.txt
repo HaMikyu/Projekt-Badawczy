@@ -1,0 +1,65 @@
+Communication models are mainly pictures; this is because they can put to an end very essential interactive or transitive process into a static picture.
+
+There are quite a number of communication models. Some of them include:
+
+In classical communication method, it deals with rhetoric which is a definition of communication that originated from a Greek philosopher (Mortensen, Sereno 1970)
+
+Aristotle’s model of communication follows a chain of communication method.
+
+So it follows arrangement:
+
+Investor → Arrangement → Style → Deliver → Memory.
+
+Aristotle’s model of proof deals with Aristotle’s description of proof which inheres the message, audience, and, finally, the speaker.
+
+So it follows a chain:
+
+Source → speaker → auditor.
+
+In Bitzers, the Rhetorical situation identifies some classical components of the communication situation.
+
+Advantages of Aristotle model:
+
+Disadvantages:
+
+One of these models is Shannon-weaver mathematical model. This model was invented to give a solution to engineers in finding ways of transmitting electrical signals to other locations. This model connects transmitted and received signals. It followed the following trend.
+
+Advantages :
+
+Disadvantages :
+
+The other method in the early linear model is Berlo’s S-M-C-R which is the most influential message-centered model. It follows the trend of:
+
+Source → message → channel → receiver.
+
+Advantages :
+
+Disadvantages:
+
+Another method in early linear communication is Schranmm’s model of communication.
+
+This transmitted message is as follows.
+
+Advantages:
+
+Disadvantages:
+
+This model depicts communication as a dynamic process. This model presents the helical model of communication.
+
+Advantages of the helical model:
+
+Disadvantages of the helical model:
+
+Another sub-model of non linear model is Wesley and MacLean’s conceptual model.
+
+It starts with one specific item, and as it advances, it selects further items for coding, which are then transmitted to another person.
+
+Advantages:
+
+Disadvantage:
+
+Advantages of Backer’s mosaic model:
+
+Disadvantages:
+
+Therefore, the best model of communication is the early linear model since it has a variety of sub-models that are quite advantageous and reliable.

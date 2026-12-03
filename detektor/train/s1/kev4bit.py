@@ -16,6 +16,10 @@ import gc
 import torch
 from transformers import AutoModelForCausalLM, BitsAndBytesConfig
 
+from detektor.train.helpers import ensure_kev_on_path
+
+ensure_kev_on_path()
+
 from kev.checkpoint import Checkpoint
 from kev.model import DecisionModel, PointerHead, is_hybrid, load_tokenizer, pad_id
 

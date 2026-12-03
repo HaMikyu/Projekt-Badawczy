@@ -6,7 +6,7 @@ from helpers import collect_studycorgi_urls, download_single_essay, existing_slu
 
 
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "essays" / "human"
-MAX_WORKERS = 4
+MAX_WORKERS = 8
 
 
 def main():

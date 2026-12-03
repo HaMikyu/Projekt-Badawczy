@@ -11,27 +11,13 @@ import torch
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
-from kev.api import SystemOneRequest, to_answers, to_record  # noqa: E402
-from detektor.train.helpers import list_human_essays, read_essay  # noqa: E402
-from detektor.train.s1.kev4bit import load_kev, memory_report  # noqa: E402
+from detektor.train.helpers import ensure_kev_on_path, list_human_essays, read_essay  # noqa: E402
 
-ESSAY_Q = {
-    "ai_generated": {
-        "type": "noul",
-        "instructions": "Was this student essay written by an AI model rather than by a human student?",
-        "criteria": {
-            "true": "generic thesis, formulaic paragraph template, evenly polished sentences, few concrete personal details, "
-                    "repeated transitions like furthermore/moreover",
-            "false": "uneven sentence rhythm, specific examples or local details, occasional awkward phrasing, "
-                     "identifiable student voice",
-        },
-    },
-    "origin": {
-        "type": "choice",
-        "instructions": "Who most likely produced this essay?",
-        "criteria": {"human": "a human student wrote it", "ai": "an AI language model generated it"},
-    },
-}
+ensure_kev_on_path()
+
+from kev.api import SystemOneRequest, to_answers, to_record  # noqa: E402
+from detektor.train.s1.kev4bit import load_kev, memory_report  # noqa: E402
+from detektor.train.s1.questions import ESSAY_Q  # noqa: E402
 
 
 def main():

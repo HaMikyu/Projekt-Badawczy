@@ -1,0 +1,53 @@
+Virtual reality involves use of senses to interact with and manipulation of a computer based external environment. Magnetic tracking is used to measure the movement in the environment. In future developments, ultrasonic waves will be used to measure the movements.
+
+Currently, the technology has been used widely in a myriad of fields. In the medical field, it has been used to treat phobias as well as offering medical training (Vince 2004). Also in the education sector, use of virtual laboratories and virtual museums has been achieved.
+
+Military training and simulation has also been ventured through this technology while in the industrial sector automotive testing has been made easy by using virtual reality technology. In clothing, industry shopping is facilitated through virtual reality. In entertainment, the technology has been used in computer games. Future developments will see the advanced use of virtual reality in the above mentioned fields and others (Dixon, 2011).
+
+Virtual reality has played a major role in entertainment. In games for example, and in particular computer games and video games virtual reality has provided users with some of the best engaging games (Burdea & Coiffet, 2003). The current demand for computer games shows extent of the influence of virtual reality.
+
+These games have proved to be engaging and even addictive to the users and the evidence is in person’s strong reaction to different situations. The development of the video games has also been attributed to virtual reality. The earlier videogames were less engaging. Over years these games have improved in level of engagement. An example is Spectre supreme that runs in Macintosh and IBM PC that allows multiplayer use through network.
+
+Virtual reality also plays important role in sports and fitness. By creating realistic simulation high level engagement of indoor exercise is enhanced. These simulations help to improve a player’s performance in the actual sport through formation of useful mental strategies.
+
+Virtual reality concepts can also be used to engage an individual physically for example racquetball simulation, which is executed through Autodesk cyberspace system. This gives an individual platform to develop both mental and physical fitness and hence form a basic entertainment.
+
+The future sport and fitness virtual reality environment is clearly promising and a lot is expected to improve ranging from the high performance of the devices to the optimized level of engagement (Lainema 2009). It is also expected that problems associated with virtual environments will be objectively addressed that is scene complexity, tactile feedback, rendering rates and quality sound.
+
+Generally, in future the best graphics and sounds will be integrated into video games as well as simple command entry in the case of computer games. With the advent of Sega’s Virtua Virtual Reality goggles and release of high power graphics processors for gaming machines the future of virtual reality is evidently bright.
+
+Virtual reality concept is also playing a significant role in the improvement of the industrial sector. For instance, in the clothing industry and in particular the on-line clothing industry most companies are tending to virtual environments in order to optimize their sales and profits (Shumaker 2007).
+
+The current apparel industry has minimal use of virtual reality technology; however, the arrival of the so-called virtual changing room will largely facilitate the improvements. This will involve scanning the body of clients and then the image will be projected on what clothes would look like on the person. This will allow people to try clothes at the comfort of their homes.
+
+Automobile industry has also adapted the virtual reality concept. The virtual prototyping is currently the most important concept in automotive industry. Use of CAD software and databases has proved necessary in optimal design of automotives. The user has stereoscopic access to the database whereby a 3-dimensional model of desired automotive can be seen as if it is it was actually in front of you.
+
+Interaction with the model is therefore more realistic. Future developments will see even more use of virtual reality. Evidently, automotive testing will allow optimized and easy prior automotive tests for safety and serviceability. The Mitsubishi Live Drive project will allow virtual drivers to control a real car on a real test course. This will improve customer relations by bringing test drives to their homes.
+
+Virtual reality can also be used as an educational tool. Since the technology involves high level of engagement, the students are guaranteed a deeper understanding of their subjects. Currently, learning can be done through realistic simulation.
+
+Children with disabilities can be taught motor skills through virtual reality. Through realistic simulation, blind and deaf children can have improved mobility. In physics for example, experiments can be carried out in simulated virtual reality lab whereby the students have control of the properties of the objects in practice and they can have a 3-dimensional view of the objects.
+
+In social studies and history students can have realistic simulation of past events for example world war 1 or virtual tours where students virtually travel abroad to see historical sites and learn everything about them without leaving a room (Taylor 1997).
+
+In biological sciences, students are able to perform dissection without actually killing animals or using expensive equipments. The future of virtual reality in education is awesome. Drastic changes in the way learning will take place is exciting.
+
+Largely, education will see the improvement and expansive use of virtual reality. Virtual laboratories will be more sophisticated and the level of interaction is expected to be very high. Through this virtual reality will be a major step in achievement of ‘ideal learning environment, which is focused on the student rather than the teacher.
+
+Since the level of interaction or immersion will be increased and there will be no distraction in learning and students become fully focused and thus help conquer any unruly behavior. Evidently, virtual reality will make students cheerful and smarter.
+
+Virtual reality has also been widely used in the medical field. For instance, in medical education anatomy is taught in virtual reality environment. Realistic simulation in 3D enables exploration or visualization of organs at any angle. This allows students and clinicians to have deeper understanding of important physiological principles. Surgical simulation and planning is also done in virtual environment.
+
+A randomized trial using virtual reality trainer (Minimal Invasive Surgery Trainer) is used to train learners on laparoscopic skills. Planning of surgical and neuro-surgical procedures is done in virtual environment.
+
+Virtual reality systems are used since they can integrate different scanned images to provide an interactive and simple 3D projection. Virtual reality has seen reduction in use of animals in technical training in surgery since a cheaper alternative simulated process can be done in virtual reality environment (Edgar, 2003).
+
+Virtual endoscopy is also conceptualized in virtual reality. Since endoscopic procedures have proved to have adverse effects on patients, the advent of virtual endoscopic procedures will provide solutions to these problems. Simulation of the affected organs will be done and then 3D models of the organs are projected. This will reduce greatly on the costs and risks involved in the current procedures (Edgar, 2003).
+
+Neuro- Psychological Assessment and Rehabilitation is currently available in the virtual environment. It is expected that the use will increase in future use in cognitive rehabilitation and empowerment in psychotherapy.
+
+In future also dynamic models in virtual environment will be used to illustrate how organs and system behave at different conditions for example diseased or normal or even when subjected to external forces like cuts or burns and so on (Edgar, 2003).
+
+It is evident that virtual reality is one of the instruments that have been used to transform the world in the fields of entertainment, medicine and automotive. The current assessment in various sectors shows that there is need to employ virtual reality. It is evident that virtual reality technology will dominate future technological advancements in most industries.
+
+This calls for everyone to gather as much knowledge on virtual reality as one can in order to facilitate a quicker embracement of the technology. Current use of virtual reality can be considered as a very useful tool in entertainment, education medical diagnosis and widespread industrial use. Virtual reality is no doubt the next big thing after the invention of computers.

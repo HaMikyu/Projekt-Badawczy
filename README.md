@@ -44,3 +44,15 @@ Docelowy model: lokalny **Kev-0.8B** (System One). Stary DistilBERT / DeBERTa / 
 python scraper/download_essays.py
 python scraper/import_datasets.py
 ```
+
+## Trening Kev-0.8B (Lightning)
+
+Wymaga `data/essays/human/*.txt` oraz `data/essays/ai/<model>/*.txt`, GPU i paczki z `requirements.txt`.
+Kev klonujemy do `detektor/vendor/kev` (raz).
+
+```text
+git clone --depth 1 https://github.com/jaredpalmer/kev.git detektor/vendor/kev
+python -m detektor.train.s1.train
+```
+
+Adapter trafia do `detektor/models/kev-0.8b-essay/`.

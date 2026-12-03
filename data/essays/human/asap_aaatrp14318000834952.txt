@@ -1,0 +1,5 @@
+Dr. Thomas Huang and his colleague are experts at "caculating" emotions threw tecnolagy. scaned on a computer a humans emotion is listed in percentage of its emotions and its percentages.In order to do so theres a model that must move like a human as a 3-D model to caculate.
+
+Creater of FACS (Facial Action Coding System) Dr. Paul Eckman , classified six basic emotions-happiness, surprise, anger, disgust, fear, and sadness.all these emotions can be anilized by the computer recognition. Even though there a computer that can figure your percentage of emotions, us humans can tell each others emotions on a daily.For example when your close friend or family member is gloomy looking in the face cant you ussally tell? Yes of couse, we mostly have problems trying to actually describing each trait, but we still understand.
+
+Its as if there trying to make people closer and bettwer with the tecnolagy we use on a daily so we have a better understanding.Whats so wrong with that?

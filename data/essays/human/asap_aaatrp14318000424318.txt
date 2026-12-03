@@ -1,0 +1,5 @@
+Do you belive we shoud use facial Action Conding System for students in class room. I think we should use
+
+this in class rooms.This could show us how students feel when there in a class room. The process begins with a computer that constructs a 3-D model of a face. In order to get the measure ments all 44 major muscles have to move like human muscles.
+
+They program it with six basic emotions-happiness, surprise, anger, disgust, fear and sadness and then associated each with characteristic movements of the facial musles. This helps the program know what emotion you feeling in the picture. For example, when your frontails pars lateralis muscle ( above your eyes) raises your eyebrows when you're susprised. Also when your orbicularis oris ( around your moth) It tightens your lips to show anger. With this technology we can see people emotions. this could be helpful in a class room because if a student was feeling sad in a picture but didn't tell anybody we can help cause we know how they was feeling.

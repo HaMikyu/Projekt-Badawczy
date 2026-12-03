@@ -1,0 +1,11 @@
+The software is the latest innovation from Prof. Thomas Huang, of the Becjman Institute for Advanced Science at the University of Illinois. Can we actually "calculate" emotions? How can a computer recognize the subtle facial movements we humans use to express how we feel?. These process begins when the computer constructs a 3-D computer model of the face, all the major muscles in the model must move like human muscles. These program can really help teachers to figure out how thier students are feeling.
+
+Nuci Sebe of the University of Amsterdam Dr. Huang and his colleague are experts at developing better ways for humans and computers to communicate. These new process begins when the computer constructs a 3-D computer model of the face, all 44 major musvloes in the model must moke like human muscles. movement of one or more muscles is calle an "action unit". as an examole six classified basic emotions six basic emotions as happiness, surprise, anger, disgust, fear, and sadness and then associated each with characteristic movements
+
+of the facial muscles.
+
+Can we actually calculate emotions? the facial expressions for each emotion are universal. The new emotion recogniton sfotware tracks these facial movements in the real face or the painted face of Mona Lisa. For example each expression is compared against a neutral face.In fact we humans perfroms this same impressive calculation. As the last example a classroom computer could recognize when a student is becoming confused or bored. Then it could modify the lesson.
+
+How can a cumputer recognize the subtle facial movements we humans use to express how we feel? the new computer software stores a similar anatomical information as electronic code that allows the computer to describe the feeling that are beings expressed while the picture was taken. In fact are the instructions for a face that looks happy. It's all about those muscular action units.
+
+Whoever tought making faces could reveal so much about the science of emotions is a really helpfull software that allows the teachers to know hoe their students are feeling.

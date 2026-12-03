@@ -1,0 +1,9 @@
+Ever wondered what someone is feeling? Thomas Huang sure has! That's why he paried with Prof. Nicu Sebe to design and create a Facial Action Coding System. The Facial Action Coding System was designed to read peoples facial expressions.
+
+It all starts with a 3-D modle of a face. It then goes on to calculate the placement of the muscles in the face. It takes into consideration the six basic emotions. Each emotion is paired with the musces. An example would be raised eyebrows which are associted with shock,or surprise. Even very slight emotions are captured.
+
+This new technology could tremendously improve classroom learning. If a teacher had axcess to a technology like this,it could better help them understand where each student is in the lesson. For example if one,or more stundent showed signs of confussion the teacher could try to explain the lesson.
+
+This could also help future video games and animated flims. Being able to really study human emotions could inprove the graphics of the games or films and make characters more expressive. Actors could also benefit from Facial Action Technology. Being able to study hundreds or human expressions could take acting careers to new heights.
+
+In conclusion expressions are complicated and difficult to understand. But with the help of this new technolgy who knows what we can learn for them,and where is will take us. Imagain looking at a photo years from now and being able to know exactly what you were feeling. Thats what Facial Action Coding Systems can do you just have to give it a chance.
