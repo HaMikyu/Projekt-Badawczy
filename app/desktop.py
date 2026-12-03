@@ -1,13 +1,4 @@
-"""Detektor AI jako aplikacja okienkowa (DetektorAI.exe).
-
-Jeden proces: serwer HTTP aplikacji dziala w watku w tle na losowym wolnym porcie 127.0.0.1, a interfejs
-(app/index.html) wyswietla natywne okno Windows z silnikiem Edge WebView2 (pywebview). Zamkniecie okna
-konczy caly proces, wiec serwer nie moze zostac w tle. Przy starcie okno pokazuje ekran ladowania,
-a po wczytaniu modeli przechodzi do aplikacji.
-
-    python app\\desktop.py            # z repo
-    dist\\DetektorAI\\DetektorAI.exe   # po zbudowaniu: build_exe.ps1
-"""
+"""Detektor AI jako aplikacja okienkowa (DetektorAI.exe)."""
 import os
 import sys
 import threading
@@ -16,20 +7,17 @@ from pathlib import Path
 
 
 def find_root():
-    """Katalog z models/ i statistical/runs/: DETEKTOR_ROOT, folder exe (wersja przenosna) albo repo powyzej."""
     if os.environ.get("DETEKTOR_ROOT"):
         return Path(os.environ["DETEKTOR_ROOT"])
     start = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
     for d in [start, *start.parents]:
-        if (d / "models" / "system-one-final" / "system_one.pt").is_file():
+        if (d / "app" / "index.html").is_file() or (d / "data" / "essays").is_dir():
             return d
     return start
 
 
 ROOT = find_root()
 os.environ["DETEKTOR_ROOT"] = str(ROOT)
-os.environ.setdefault("HF_HUB_OFFLINE", "1")          # modele sa lokalne, bez zapytan do Hugging Face
-os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 if getattr(sys, "frozen", False):
     APP_DIR = Path(sys._MEIPASS) / "app"
 else:
@@ -51,7 +39,7 @@ background:#f6f4ef;color:#1f2328}
 @keyframes m{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 @media (prefers-color-scheme:dark){body{background:#1b1c1e;color:#e8e6e1}.s{color:#9a9ca1}.bar{background:#333}}
 </style></head><body><div class="box"><div class="t">Detektor AI</div>
-<div class="s" id="s">Ładowanie modeli… (pierwsze uruchomienie może potrwać do minuty)</div>
+<div class="s" id="s">Start aplikacji…</div>
 <div class="bar"><i></i></div></div></body></html>"""
 
 
@@ -67,44 +55,24 @@ LOG_PATH = Path(os.environ.get("LOCALAPPDATA", ROOT)) / "DetektorAI" / "server.l
 
 
 def start_server(window, server):
-    """Watek startowy: modele -> serwer na wolnym porcie -> okno przechodzi do aplikacji."""
     try:
         from http.server import ThreadingHTTPServer
-        server.log("Ladowanie modeli...")
+        server.log("Ladowanie...")
         server.MODELS = server.load_models()
-        server.log("Modele zaladowane")
+        server.log("Gotowe")
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.DetectorHandler)
         httpd.daemon_threads = True
         port = httpd.server_address[1]
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         server.log(f"Listening on http://127.0.0.1:{port}")
         window.load_url(f"http://127.0.0.1:{port}/")
-        if os.environ.get("DETEKTOR_SELFTEST"):
-            selftest(window, port, server.log)
     except Exception:
         server.log("BLAD STARTU: " + traceback.format_exc())
         window.load_html(error_html(traceback.format_exc()))
 
 
-def selftest(window, port, log):
-    """DETEKTOR_SELFTEST=1: zapytanie /api/analyze przez serwer, wynik do logu, potem zamkniecie okna jak uzytkownik."""
-    import json
-    import time
-    import urllib.request
-    time.sleep(3)
-    req = urllib.request.Request(f"http://127.0.0.1:{port}/api/analyze", method="POST",
-                                 data=json.dumps({"text": "This is a short test essay about school. " * 20}).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        log("SELFTEST " + json.dumps(json.loads(r.read())["combined"]))
-    log(f"SELFTEST port={port} zamykam okno")
-    window.destroy()
-
-
 def main():
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    # torch i transformers importujemy w glownym watku, ZANIM ruszy petla okna (.NET/WinForms): import ich DLL
-    # z watku pobocznego przy dzialajacym oknie zakleszczal spakowany EXE. W tle zostaje tylko wczytanie modeli.
     import server
     server.INDEX_PATH = APP_DIR / "index.html"
     server.LOG_PATH = LOG_PATH
@@ -112,7 +80,6 @@ def main():
     window = webview.create_window(TITLE, html=LOADING_HTML, width=1180, height=860, min_size=(820, 600),
                                    background_color="#f6f4ef")
     webview.start(start_server, (window, server), gui="edgechromium", private_mode=True)
-    # okno zamkniete: konczymy natychmiast caly proces (watek serwera, watki torcha), bez czekania na nic
     os._exit(0)
 
 

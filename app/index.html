@@ -60,6 +60,65 @@
       flex-shrink: 0;
     }
 
+    .load-box {
+      display: none;
+      margin-top: 10px;
+      max-width: 520px;
+    }
+
+    .load-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .load-bar {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .load-fill {
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s linear;
+    }
+
+    .load-percent {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 74px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .load-steps {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .load-steps li {
+      margin: 2px 0;
+    }
+
+    .load-steps li.active {
+      color: var(--text);
+    }
+
+    .load-steps li.done {
+      color: var(--accent);
+    }
+
+    .load-steps .mark {
+      display: inline-block;
+      width: 16px;
+    }
+
     header h1 {
       margin: 0 0 6px;
       font-size: 28px;
@@ -475,8 +534,15 @@
     <header>
       <div>
         <h1>Detektor tekstu AI</h1>
-        <p>Wklej angielski tekst lub wczytaj plik .txt. Werdykt wydaje model System One (DeBERTa-v3, ocena kazdego fragmentu tekstu osobno). Model statystyczny i bazowy DistilBERT sa pokazane pomocniczo.</p>
+        <p>Wklej angielski tekst lub wczytaj plik .txt. Docelowy model: lokalny Kev-0.8B (prawdziwy System One). DistilBERT / DeBERTa / statystyka zostaly usuniete.</p>
         <div class="app-status" id="appStatus">Laczenie z serwerem...</div>
+        <div class="load-box" id="loadBox">
+          <div class="load-row">
+            <div class="load-bar"><div class="load-fill" id="loadFill"></div></div>
+            <span class="load-percent" id="loadPercent">0%</span>
+          </div>
+          <ul class="load-steps" id="loadSteps"></ul>
+        </div>
       </div>
       <button class="btn-secondary" id="quitBtn" type="button" title="Zamyka okno i wylacza serwer detektora">Zamknij aplikacje</button>
     </header>
@@ -499,50 +565,10 @@
 
     <div id="results">
       <div class="warnings" id="warningsBox"></div>
-
       <div class="verdict-grid" id="verdictGrid"></div>
-      <div class="aux-title">Modele pomocnicze (nie wplywaja na werdykt)</div>
-      <div class="verdict-grid" id="auxGrid"></div>
-
-      <div class="card" id="segmentsCard">
-        <h2>Ocena fragmentow tekstu (System One)</h2>
-        <div id="segmentsList"></div>
-      </div>
-
       <div class="card">
         <h2>Podstawowe statystyki tekstu</h2>
         <div class="stats-grid" id="basicStatsGrid"></div>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <h2>Rozklad dlugosci zdan (burstiness)</h2>
-          <div class="chart-box" id="sentenceChart"></div>
-          <div class="chart-meta" id="sentenceMeta"></div>
-        </div>
-
-        <div class="card">
-          <h2>Najwazniejsze sygnaly modelu statystycznego</h2>
-          <div id="impactsList"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Szczegolowe cechy stylometryczne (porownanie ze srednimi zbioru)</h2>
-        <div style="overflow-x: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Cecha</th>
-                <th>Twoj tekst</th>
-                <th>Srednia Czlowiek</th>
-                <th>Srednia AI</th>
-                <th>Blizej do</th>
-              </tr>
-            </thead>
-            <tbody id="featuresTableBody"></tbody>
-          </table>
-        </div>
       </div>
     </div>
   </div>
@@ -580,6 +606,38 @@
       new EventSource(API_BASE + "/api/events");
     }
 
+    const loadBox = document.getElementById("loadBox");
+    const loadFill = document.getElementById("loadFill");
+    const loadPercent = document.getElementById("loadPercent");
+    const loadSteps = document.getElementById("loadSteps");
+
+    function showLoading(info) {
+      const stages = info.stages;
+      const total = stages.reduce((sum, s) => sum + s.expected_s, 0);
+      let done = 0;
+      for (let i = 0; i < info.stage; i++) done += stages[i].expected_s;
+      const cur = stages[info.stage].expected_s;
+      // w trakcie etapu pasek idzie wedlug typowego czasu, ale nie dalej niz 95% etapu
+      const part = Math.min(0.95, info.stage_elapsed_s / cur) * cur;
+      const pct = Math.min(99, Math.round(100 * (done + part) / total));
+
+      loadBox.style.display = "block";
+      loadFill.style.width = pct + "%";
+      loadPercent.textContent = pct + "% | " + info.elapsed_s.toFixed(0) + " s";
+      loadSteps.innerHTML = stages.map((s, i) => {
+        const state = i < info.stage ? "done" : (i === info.stage ? "active" : "");
+        const mark = i < info.stage ? "&#10003;" : (i === info.stage ? "&#9679;" : "&#9675;");
+        return '<li class="' + state + '"><span class="mark">' + mark + "</span>" + escapeHtml(s.label) + "</li>";
+      }).join("");
+      setStatus("Ladowanie modeli: etap " + (info.stage + 1) + " z " + stages.length + " - " + stages[info.stage].label);
+      analyzeBtn.disabled = true;
+    }
+
+    function hideLoading() {
+      loadBox.style.display = "none";
+      analyzeBtn.disabled = false;
+    }
+
     let healthFails = 0;
     async function checkHealth() {
       try {
@@ -588,14 +646,25 @@
         const data = await res.json();
         healthFails = 0;
         if (data.error) {
+          hideLoading();
           setStatus("Modele nie wczytaly sie: " + data.error + " (szczegoly w app/server.log)");
           return;
         }
         if (data.ready) {
+          if (loadBox.style.display === "block") {
+            loadFill.style.width = "100%";
+            loadPercent.textContent = "100%";
+          }
+          setTimeout(hideLoading, 400);
           setStatus("Modele gotowe.", true);
           return;
         }
-        setStatus("Ladowanie modeli... (kilkanascie sekund)");
+        if (data.loading) {
+          showLoading(data.loading);
+          setTimeout(checkHealth, 300);
+          return;
+        }
+        setStatus("Ladowanie modeli...");
       } catch (err) {
         healthFails += 1;
         if (healthFails >= 3) {
@@ -643,64 +712,6 @@
       fileInput.value = "";
     });
 
-    function formatValue(feature, value) {
-      if (value === null || value === undefined) return "-";
-      if (feature.endsWith("_ratio")) {
-        return (value * 100).toFixed(2) + "%";
-      }
-      return Number(value).toFixed(3);
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function renderVerdictCard(title, data, isMain, note) {
-      if (!data) return "";
-      const kind = data.label === "AI" ? "ai" : (data.label === "UNSURE" ? "unsure" : "human");
-      const labelText = { ai: "AI", unsure: "NIEPEWNE", human: "CZLOWIEK" }[kind];
-      const cardClass = isMain ? `verdict-card main-${kind}` : "verdict-card";
-      const badgeClass = `badge badge-${kind}`;
-      const mainPct = kind === "human" ? data.human_percent : data.ai_percent;
-      return `
-        <div class="${cardClass}">
-          <div class="model-tag">${title}</div>
-          <div class="verdict-row">
-            <span class="${badgeClass}">${labelText}</span>
-            <span class="big-pct">${mainPct.toFixed(1)}%</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-ai" style="width: ${data.ai_percent}%"></div>
-            <div class="bar-human" style="width: ${data.human_percent}%"></div>
-          </div>
-          <div class="bar-legend">
-            <span>AI: ${data.ai_percent.toFixed(1)}%</span>
-            <span>Czlowiek: ${data.human_percent.toFixed(1)}%</span>
-          </div>
-          ${note ? `<div class="verdict-note">${note}</div>` : ""}
-        </div>
-      `;
-    }
-
-    function renderSegments(so) {
-      const card = document.getElementById("segmentsCard");
-      if (!so || !so.segments) {
-        card.style.display = "none";
-        return;
-      }
-      card.style.display = "block";
-      document.getElementById("segmentsList").innerHTML = so.segments
-        .map(s => `
-          <div class="segment ${s.label === "AI" ? "seg-ai" : "seg-human"}">
-            <div class="segment-head">
-              <span>Fragment ${s.index}</span>
-              <span>AI: ${s.ai_percent.toFixed(1)}%</span>
-            </div>
-            <div class="segment-text" onclick="this.classList.toggle('open')">${escapeHtml(s.text)}</div>
-          </div>
-        `).join("");
-    }
-
     function formatReadingTime(sec) {
       if (sec < 60) return `${sec} s`;
       const min = Math.floor(sec / 60);
@@ -708,22 +719,41 @@
       return `${min} min ${rem} s`;
     }
 
+    function renderVerdictCard(title, data, note) {
+      if (!data) return "";
+      const kind = data.label === "AI" ? "ai" : (data.label === "UNSURE" ? "unsure" : "human");
+      const labelText = { ai: "AI", unsure: "NIEPEWNE", human: "CZLOWIEK" }[kind];
+      const mainPct = kind === "human" ? data.human_percent : data.ai_percent;
+      return `
+        <div class="verdict-card main-${kind}">
+          <div class="model-tag">${title}</div>
+          <div class="verdict-row">
+            <span class="badge badge-${kind}">${labelText}</span>
+            <span class="big-pct">${Number(mainPct).toFixed(1)}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-ai" style="width: ${data.ai_percent}%"></div>
+            <div class="bar-human" style="width: ${data.human_percent}%"></div>
+          </div>
+          <div class="bar-legend">
+            <span>AI: ${Number(data.ai_percent).toFixed(1)}%</span>
+            <span>Czlowiek: ${Number(data.human_percent).toFixed(1)}%</span>
+          </div>
+          ${note ? `<div class="verdict-note">${note}</div>` : ""}
+        </div>
+      `;
+    }
+
     function renderResults(data) {
-      const warningsBox = document.getElementById("warningsBox");
-      warningsBox.innerHTML = (data.warnings || [])
+      document.getElementById("warningsBox").innerHTML = (data.warnings || [])
         .map(w => `<div class="warn-item">${w}</div>`)
         .join("");
 
-      const verdictGrid = document.getElementById("verdictGrid");
-      const so = data.system_one;
-      const note = so
-        ? `Srednia z ${so.chunks_total} fragmentow; jako AI ocenione: ${so.chunks_ai}. AI od 50%, czlowiek ponizej 30%, pomiedzy - niepewne.`
-        : (data.combined.source || "");
-      verdictGrid.innerHTML = renderVerdictCard("Werdykt - System One", data.combined, true, note);
-      document.getElementById("auxGrid").innerHTML =
-        renderVerdictCard("DistilBERT (pierwsze 256 tokenow)", data.ml, false) +
-        renderVerdictCard("Model statystyczny (regresja logistyczna)", data.statistical, false);
-      renderSegments(so);
+      document.getElementById("verdictGrid").innerHTML = renderVerdictCard(
+        "Werdykt - Kev (System One)",
+        data.combined,
+        data.combined.source || ""
+      );
 
       const b = data.basic_stats;
       const tiles = [
@@ -733,8 +763,6 @@
         ["Akapity", b.paragraphs],
         ["Znaki", b.characters],
         ["Czas czytania", formatReadingTime(b.reading_time_sec)],
-        ["Tokeny BERT", data.ml ? data.ml.token_count : "-"],
-        ["Mediana dl. zdania", b.median_sentence_len + " sl."],
       ];
       document.getElementById("basicStatsGrid").innerHTML = tiles
         .map(([k, v]) => `
@@ -743,57 +771,6 @@
             <div class="stat-val">${v}</div>
           </div>
         `).join("");
-
-      const chart = document.getElementById("sentenceChart");
-      const lens = b.sentence_lengths || [];
-      const maxLen = Math.max(...lens, 1);
-      chart.innerHTML = lens
-        .map((n, idx) => {
-          const h = Math.max(6, Math.round((n / maxLen) * 125));
-          return `<div class="sent-bar" style="height: ${h}px" title="Zdanie ${idx + 1}: ${n} slow"></div>`;
-        }).join("");
-      document.getElementById("sentenceMeta").innerHTML = `
-        <span>Min: ${b.min_sentence_len} slow</span>
-        <span>Mediana: ${b.median_sentence_len} slow</span>
-        <span>Max: ${b.max_sentence_len} slow</span>
-      `;
-
-      const impacts = data.impacts || [];
-      const maxImpact = Math.max(...impacts.map(x => Math.abs(x.impact)), 0.01);
-      document.getElementById("impactsList").innerHTML = impacts
-        .map(item => {
-          const width = Math.min(100, Math.round((Math.abs(item.impact) / maxImpact) * 100));
-          const isAi = item.direction === "AI";
-          const color = isAi ? "var(--ai)" : "var(--human)";
-          const sign = item.impact >= 0 ? "+" : "";
-          return `
-            <div class="impact-row">
-              <div class="impact-head">
-                <span>${item.label}</span>
-                <span style="color: ${color}; font-weight: 600;">${sign}${item.impact.toFixed(2)} (${isAi ? "AI" : "Czlowiek"})</span>
-              </div>
-              <div class="impact-bar-bg">
-                <div class="impact-bar-fill" style="width: ${width}%; background: ${color};"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-      document.getElementById("featuresTableBody").innerHTML = (data.features || [])
-        .map(row => {
-          const pill = row.closer_to === "AI"
-            ? `<span class="pill pill-ai">AI</span>`
-            : `<span class="pill pill-human">Czlowiek</span>`;
-          return `
-            <tr>
-              <td>${row.label}</td>
-              <td><strong>${formatValue(row.feature, row.value)}</strong></td>
-              <td>${formatValue(row.feature, row.human_mean)}</td>
-              <td>${formatValue(row.feature, row.ai_mean)}</td>
-              <td>${row.closer_to ? pill : "-"}</td>
-            </tr>
-          `;
-        }).join("");
 
       resultsBox.style.display = "block";
     }

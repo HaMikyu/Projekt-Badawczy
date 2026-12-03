@@ -1,5 +1,7 @@
 .vscode/settings.json
 /.venv/
+/.venv-s1/
+/.venv-build/
 /data/
 /docs/
 __pycache__/
@@ -7,9 +9,12 @@ __pycache__/
 .idea/
 /train/runs/
 /train/checkpoints/
-/statistical/cache/
 *.ckpt
-Zadanie 1/Dokumentacja/main.aux
+/models/kev-*/
+/models/**/*.pt
+/models/**/*.safetensors
+/models/**/*.bin
+
 Zadanie 1/Dokumentacja/main.aux
 Zadanie 1/Dokumentacja/main.bbl
 Zadanie 1/Dokumentacja/main.bcf
@@ -33,12 +38,21 @@ Zadanie 1/Dokumentacja/sections/60-wyniki.aux
 Zadanie 1/Dokumentacja/sections/70-genai.aux
 Zadanie 1/Dokumentacja/sections/99-tail.aux
 
-# Detektor: lokalne artefakty i finalny zbior testowy (cudze teksty, nie publikujemy)
-/essays_2021/
 app/server.log
 DetektorAI.exe
-/.venv-s1/
-/.venv-build/
 /build/
 /dist/
 /Detektor AI.lnk
+.env
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+Prezentacja/main.aux
+Prezentacja/main.log
+Prezentacja/main.nav
+Prezentacja/main.out
+Prezentacja/main.snm
+Prezentacja/main.toc

@@ -1,6 +1,9 @@
 # Plan: prawdziwy System One (open source) do detekcji esejów AI
 
-Stan na 26.11.2026. Sprzęt: RTX 3070 Ti 8 GB, 31 GB RAM, ok. 106 GB wolnego dysku, Windows 10.
+Stan na 03.12.2026. Sprzęt: RTX 3070 Ti 8 GB, 31 GB RAM, Windows 10.
+**Cel modelu: Kev-0.8B** (4B tylko ewentualna próba później).
+Korpus: `data/essays/human/*.txt` oraz `data/essays/ai/{model_slug}/*.txt`.
+Stary DistilBERT / DeBERTa / statistical usunięty z tree (odzysk z gita).
 
 ## 1. Co mamy teraz, a czym jest System One
 

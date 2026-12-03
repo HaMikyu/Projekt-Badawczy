@@ -6,7 +6,7 @@ from helpers import download_single_essay, get_essay_links
 
 
 LIST_URL = "https://studycorgi.com/year/best-essays-of-2021/"
-OUTPUT_DIR = Path(__file__).resolve().parents[1] / "essays_2021"
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "essays" / "human"
 MAX_WORKERS = 8
 
 

@@ -25,9 +25,14 @@ URL = f"http://{HOST}:{PORT}"
 MODELS = None
 LOAD_ERROR = None
 
-# Serwer zyje tylko tak dlugo, jak otwarte jest okno aplikacji: strona trzyma
-# polaczenie /api/events, a po jego zerwaniu (i krotkiej przerwie na odswiezenie)
-# proces sam sie konczy, zeby nie blokowal plikow modeli.
+LOAD_STAGES = [
+    ("libs", "Ladowanie bibliotek", 2.0),
+    ("kev", "Kev-0.8B (System One)", 8.0),
+]
+LOAD_STAGE = 0
+LOAD_STARTED = time.monotonic()
+STAGE_STARTED = LOAD_STARTED
+
 CLOSE_GRACE_S = 5
 NO_WINDOW_LIMIT_S = 180
 STATE_LOCK = threading.Lock()
@@ -88,7 +93,6 @@ def find_app_browser():
 
 
 def open_window():
-    # osobne okno aplikacji (Edge/Chrome --app), a jak ich nie ma - zwykla karta
     browser = find_app_browser()
     if browser:
         try:
@@ -117,13 +121,33 @@ def watchdog():
             request_shutdown("okno aplikacji nie polaczylo sie")
 
 
+def set_load_stage(key):
+    global LOAD_STAGE, STAGE_STARTED
+    keys = [k for k, _, _ in LOAD_STAGES]
+    if key in keys:
+        LOAD_STAGE = keys.index(key)
+        STAGE_STARTED = time.monotonic()
+        log(f"Etap ladowania: {key} ({STAGE_STARTED - LOAD_STARTED:.1f} s)")
+
+
+def loading_info():
+    now = time.monotonic()
+    return {
+        "stage": LOAD_STAGE,
+        "stages": [{"label": label, "expected_s": exp} for _, label, exp in LOAD_STAGES],
+        "stage_elapsed_s": round(now - STAGE_STARTED, 2),
+        "elapsed_s": round(now - LOAD_STARTED, 2),
+    }
+
+
 def load_models_background():
     global MODELS, LOAD_ERROR
     try:
         log("Ladowanie modeli...")
+        set_load_stage("libs")
         from helpers import load_models
-        MODELS = load_models()
-        log("Modele zaladowane")
+        MODELS = load_models(progress=set_load_stage)
+        log(f"Modele zaladowane ({time.monotonic() - LOAD_STARTED:.1f} s)")
     except Exception:
         LOAD_ERROR = traceback.format_exc()
         log("LOAD ERROR: " + LOAD_ERROR)
@@ -160,8 +184,8 @@ class DetectorHandler(BaseHTTPRequestHandler):
                 "ok": True,
                 "ready": MODELS is not None,
                 "error": LOAD_ERROR.strip().splitlines()[-1] if LOAD_ERROR else None,
-                "ml_loaded": bool(MODELS and MODELS["ml_model"] is not None),
-                "stat_loaded": bool(MODELS and MODELS["stat_model"] is not None),
+                "loading": None if (MODELS is not None or LOAD_ERROR) else loading_info(),
+                "kev_loaded": bool(MODELS and MODELS.get("kev") is not None),
             })
         elif path == "/api/events":
             self.hold_window_connection()
@@ -184,7 +208,7 @@ class DetectorHandler(BaseHTTPRequestHandler):
             while not SHUTDOWN.is_set():
                 readable, _, _ = select.select([sock], [], [], 2)
                 if readable and not sock.recv(1024):
-                    break  # przegladarka zamknela polaczenie
+                    break
                 self.wfile.write(b": ping\n\n")
                 self.wfile.flush()
         except OSError:
@@ -248,11 +272,11 @@ def main():
     open_window()
 
     SHUTDOWN.wait()
-    time.sleep(0.3)  # zeby odpowiedz na /api/shutdown zdazyla wyjsc
+    time.sleep(0.3)
     server.shutdown()
     server.server_close()
     log("Serwer zatrzymany")
-    os._exit(0)  # nie czekamy na watki torcha
+    os._exit(0)
 
 
 if __name__ == "__main__":

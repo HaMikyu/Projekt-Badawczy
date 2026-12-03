@@ -1,4 +1,3 @@
-import csv
 import re
 from pathlib import Path
 
@@ -6,8 +5,7 @@ from helpers import PROMO_PHRASES
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ESSAYS_DIR = ROOT / "essays_2021"
-OUT_CSV = ESSAYS_DIR / "essays_2021.csv"
+ESSAYS_DIR = ROOT / "data" / "essays" / "human"
 
 
 def is_promo_paragraph(text):
@@ -32,7 +30,8 @@ def clean_body(text):
 
 
 def main():
-    rows = []
+    kept = 0
+    words = []
     files = sorted(ESSAYS_DIR.glob("*.txt"))
     for path in files:
         raw = path.read_text(encoding="utf-8")
@@ -40,20 +39,10 @@ def main():
         if len(body.split()) < 30:
             continue
         path.write_text(body + "\n", encoding="utf-8")
-        rows.append({
-            "text": body,
-            "generated": 0,
-            "source_file": path.name,
-        })
+        kept += 1
+        words.append(len(body.split()))
 
-    with OUT_CSV.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["text", "generated", "source_file"])
-        writer.writeheader()
-        writer.writerows(rows)
-
-    words = [len(r["text"].split()) for r in rows]
-    print(f"Zapisano {len(rows)} esejow")
-    print(f"CSV: {OUT_CSV}")
+    print(f"Wyczyszczono {kept} esejow w {ESSAYS_DIR}")
     print(f"slowa: mean={sum(words)/len(words):.1f} min={min(words)} max={max(words)}")
 
 

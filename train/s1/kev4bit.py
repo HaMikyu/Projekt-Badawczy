@@ -6,8 +6,8 @@ wiersze pytan dla warstw Gated DeltaNet (rows_of / _rows_hidden), pointer head i
 wiec odpowiedzi sa liczone dokladnie tym samym algorytmem.
 
     from train.s1.kev4bit import load_kev
-    tok, model = load_kev("jaredpalmer/kev-4b")          # eval, 4-bit
-    tok, model = load_kev("jaredpalmer/kev-4b", train=True)  # adapter + head trenowalne (QLoRA)
+    tok, model = load_kev("jaredpalmer/kev-0.8b")
+    tok, model = load_kev("jaredpalmer/kev-0.8b", train=True)
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class QuantDecisionModel(DecisionModel):
         self.device = device
 
 
-def load_kev(run="jaredpalmer/kev-4b", device="cuda", train=False, compute_dtype=torch.bfloat16, gradient_checkpointing=True):
+def load_kev(run="jaredpalmer/kev-0.8b", device="cuda", train=False, compute_dtype=torch.bfloat16, gradient_checkpointing=True):
     """-> (tokenizer, QuantDecisionModel). train=False: eval mode, temperatura z head.pt. train=True: LoRA i head
     trenowalne, backbone zamrozony w NF4 (QLoRA), gradient checkpointing."""
     from peft import PeftModel, prepare_model_for_kbit_training
