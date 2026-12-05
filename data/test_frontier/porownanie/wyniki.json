@@ -1,0 +1,26 @@
+{
+ "data": "2026-12-05",
+ "uwagi": "Wynik = % AI podany przez narzedzie (0-100). null = nie sprawdzono (limit darmowych skanow). Kev: srednia p z okien, x100. Teksty: probka.json.",
+ "narzedzia": {
+  "GPTZero": "gptzero.me, model 5.0b, bez konta (4 skany, potem wymagana rejestracja)",
+  "QuillBot": "quillbot.com AI Detector, model v7.1.0, bez konta (5 skanow dziennie)",
+  "ZeroGPT": "zerogpt.com, bez konta",
+  "Sapling": "sapling.ai/ai-content-detector, bez konta (10 sprawdzen dziennie)",
+  "Kev v4": "nasz, przed douczaniem na eleganckich esejach",
+  "Kev v5": "nasz, prog AI 60%"
+ },
+ "wyniki": {
+  "A1": {"GPTZero": 100, "QuillBot": 0,   "ZeroGPT": 100, "Sapling": 98.9, "Kev v4": 1.8,  "Kev v5": 100},
+  "A2": {"GPTZero": 100, "QuillBot": null, "ZeroGPT": 100, "Sapling": 99.1, "Kev v4": 18.8, "Kev v5": 100},
+  "A3": {"GPTZero": 100, "QuillBot": null, "ZeroGPT": 100, "Sapling": 99.2, "Kev v4": 1.0,  "Kev v5": 100},
+  "A4": {"GPTZero": 100, "QuillBot": null, "ZeroGPT": 100, "Sapling": null, "Kev v4": 3.5,  "Kev v5": 100},
+  "A5": {"GPTZero": null, "QuillBot": 0,  "ZeroGPT": 100, "Sapling": 99.3, "Kev v4": 2.5,  "Kev v5": 100},
+  "A6": {"GPTZero": null, "QuillBot": 0,  "ZeroGPT": 100, "Sapling": 99.2, "Kev v4": 1.2,  "Kev v5": 100},
+  "A7": {"GPTZero": null, "QuillBot": 0,  "ZeroGPT": 100, "Sapling": 98.5, "Kev v4": 6.4,  "Kev v5": 100},
+  "A8": {"GPTZero": null, "QuillBot": null, "ZeroGPT": 100, "Sapling": null, "Kev v4": 1.0, "Kev v5": 100},
+  "H1": {"GPTZero": null, "QuillBot": null, "ZeroGPT": 0, "Sapling": 1.5, "Kev v4": 1.2, "Kev v5": 0.5},
+  "H2": {"GPTZero": null, "QuillBot": null, "ZeroGPT": 0, "Sapling": 0.9, "Kev v4": 0.5, "Kev v5": 0.1},
+  "H3": {"GPTZero": null, "QuillBot": 0,  "ZeroGPT": 0, "Sapling": 2.8, "Kev v4": 0.8, "Kev v5": 99.8},
+  "H4": {"GPTZero": null, "QuillBot": null, "ZeroGPT": 0, "Sapling": 2.4, "Kev v4": 0.9, "Kev v5": 0.3}
+ }
+}

@@ -2,14 +2,20 @@
 
 Pelny pipeline (ludzie / AI / generacja / trening): **`zadanie.md`**.
 
-Wszystko zwiazane z detektorem siedzi w **`detektor/`**:
-
 ```
 detektor/
-  app/       # UI + serwer lokalny
-  train/     # trening / spike Kev
-  models/    # wagi lokalne (Kev)
+  app/              # UI + serwer lokalny, build EXE
+  train/s1/         # trening, ewaluacja i eksport Kev-0.8B (export_mobile.py -> Android)
+  models/           # wagi lokalne (Kev v4/v5, poza gitem)
+android-client/     # aplikacja Android (Kev v5 na telefonie), instrukcja: EKSPORT_MODELU.md
+data/test_frontier/ # testy na esejach najnowszych modeli + porownanie z GPTZero/ZeroGPT/... (porownanie/)
+scraper/            # pobieranie esejow ludzi
+generator/          # import esejow AI
+GPU/                # ogranicznik karty (gpu.md)
+Dokumentacja/       # LaTeX
 ```
+
+Lokalnie (poza gitem): `essays_2021/` (test koncowy), `dist/` (EXE, APK), `archiwum/` (stara apka DeBERTa, stare runy).
 
 Korpus esejow (**poza gitem**, sciagany skryptami — patrz `zadanie.md`):
 
@@ -44,15 +50,22 @@ z okien po <= 330 slow: AI od 60%, czlowiek ponizej 30%, pomiedzy NIEPEWNE (wyni
 
 ### Telefon z Androidem
 
-APK (`android-client/`, ~5 MB) to klient: model liczy sie na komputerze, telefon laczy sie przez Wi-Fi.
+APK (`android-client/`, ~890 MB) liczy Kev-0.8B v5 **na telefonie**, bez sieci: ONNX, wagi 8 bit (onnxruntime-android,
+CPU), tokenizer BPE i czyszczenie/okna przepisane 1:1 do Kotlina (`app/src/main/java/.../kev/`). Interfejs: Jetpack
+Compose (wynik, fragmenty, historia, "Udostepnij" z innych aplikacji). Tylko arm64 (telefony) i x86_64 (emulator).
 
 ```text
-python detektor/app/server.py --lan        # wypisze adresy, np. http://192.168.1.20:8000
-cd android-client && gradlew.bat assembleRelease   # -> app/build/outputs/apk/release/app-release.apk
+python -m detektor.train.s1.export_mobile export   # ONNX fp32 -> 8 bit do android-client/app/src/main/assets
+python -m detektor.train.s1.export_mobile meta     # slownik, scalenia BPE, stale galezi pytania + wektory testowe
+cd android-client
+gradlew.bat testReleaseUnitTest                    # Kotlin == Python (tokenizer, okna, ids) na wektorach testowych
+gradlew.bat assembleRelease                        # -> app/build/outputs/apk/release/app-release.apk
 ```
 
-W aplikacji wpisz adres serwera. Zapora Windows musi przepuszczac przychodzace TCP 8000 w sieci prywatnej.
-Tekst mozna tez "Udostepnic" do Detektora z innej aplikacji. Zamknac serwer mozna tylko z komputera (Ctrl+C).
+Model (`*.onnx`, ~846 MB) jest poza gitem - przed budowaniem trzeba go wyeksportowac. Pelna instrukcja, pulapki
+i porownanie kwantyzacji: **`android-client/EKSPORT_MODELU.md`**.
+
+Stary tryb "klient serwera" (`python detektor/app/server.py --lan`) dziala dalej dla przegladarki w sieci Wi-Fi.
 
 ## Scraper ludzi
 

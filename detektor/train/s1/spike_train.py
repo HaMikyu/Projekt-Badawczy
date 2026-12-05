@@ -78,7 +78,7 @@ def main():
                 opt.zero_grad(set_to_none=True); torch.cuda.empty_cache()
                 res = {"state_tokens": n, "questions": len(qs), "oom": True}
             print(json.dumps(res), flush=True); results.append(res)
-    out = ROOT / "train" / "runs" / "s1_spike"; out.mkdir(parents=True, exist_ok=True)
+    out = ROOT / "detektor" / "train" / "runs" / "s1_spike"; out.mkdir(parents=True, exist_ok=True)
     (out / f"train_{run.split('/')[-1]}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
 
 

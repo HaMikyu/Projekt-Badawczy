@@ -49,8 +49,8 @@ DetektorAI.exe
 *.run.xml
 *.synctex.gz
 
-# Wyniki treningu (RUNS_DIR / spike_train zapisuja do train/runs w korzeniu)
-/train/runs/
+# Stare rzeczy (DeBERTa, stare runy) - tylko lokalnie
+/archiwum/
 
 # Eseje testowe 2021 — korpus trzymamy poza gitem
 /essays_2021/
@@ -61,12 +61,6 @@ DetektorAI.exe
 *.pt
 
 # Android (Gradle / Kotlin / lokalne sciezki SDK)
-/android-app/.gradle/
-/android-app/.kotlin/
-/android-app/build/
-/android-app/app/build/
-/android-app/local.properties
-/android-app/.idea/
 /android-client/.gradle/
 /android-client/.kotlin/
 /android-client/build/
