@@ -2,7 +2,9 @@
 /.venv/
 /.venv-s1/
 /.venv-build/
-/data/
+/data/*
+# Test na esejach z najnowszych modeli - maly, wersjonowany, NIE do treningu
+!/data/test_frontier/
 !/data/essays/
 /data/essays/**
 !/data/essays/human/
@@ -37,3 +39,39 @@ DetektorAI.exe
 *.out
 *.snm
 *.toc
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.run.xml
+*.synctex.gz
+
+# Wyniki treningu (RUNS_DIR / spike_train zapisuja do train/runs w korzeniu)
+/train/runs/
+
+# Eseje testowe 2021 — korpus trzymamy poza gitem
+/essays_2021/
+
+# Modele / wagi
+*.onnx
+*.safetensors
+*.pt
+
+# Android (Gradle / Kotlin / lokalne sciezki SDK)
+/android-app/.gradle/
+/android-app/.kotlin/
+/android-app/build/
+/android-app/app/build/
+/android-app/local.properties
+/android-app/.idea/
+/android-client/.gradle/
+/android-client/.kotlin/
+/android-client/build/
+/android-client/app/build/
+/android-client/local.properties
+/android-client/.idea/
+*.apk
+*.aab

@@ -228,6 +228,10 @@
     }
 
     .note { margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+    .frags { margin-top: 12px; display: grid; gap: 6px; }
+    .frag { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; font-size: 0.88rem; }
+    .frag b { text-align: right; }
+    .frag span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .stats {
       margin-top: 18px;
@@ -348,6 +352,10 @@
       window.close();
     });
 
+    function esc(t) {
+      return String(t || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
     function render(data) {
       document.getElementById("warningsBox").innerHTML = (data.warnings || [])
         .map(w => `<div class="warn">${w}</div>`).join("");
@@ -373,6 +381,9 @@
           <span>Czlowiek ${Number(c.human_percent).toFixed(1)}%</span>
         </div>
         <div class="note">${c.source || ""}</div>
+        ${(data.windows || []).length > 1 ? `<div class="frags">${data.windows.map((w, i) =>
+          `<div class="frag"><b>${Number(w.ai_percent).toFixed(0)}% AI</b><span>${i + 1}. (${w.words} sl.) ${esc(w.start)}...</span></div>`
+        ).join("")}</div>` : ""}
       `;
 
       const b = data.basic_stats || {};
@@ -432,7 +443,8 @@
           setTimeout(pollHealth, 700);
           return;
         }
-        setStatus(data.kev_loaded ? "Gotowy · Kev zaladowany" : "Gotowy · brak wag Kev", true);
+        setStatus(data.kev_loaded ? "Gotowy · " + (data.model || "Kev") : "Gotowy · brak wag Kev", true);
+        if (!["127.0.0.1", "localhost", ""].includes(location.hostname)) document.getElementById("quitBtn").style.display = "none";
         try {
           const es = new EventSource(API + "/api/events");
           es.onerror = () => {};

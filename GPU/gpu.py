@@ -26,7 +26,7 @@ SENSE_S = 5.0
 FAN_HOT, TEMP_HOT = 65, 78               # wlacz tryb chlodzenia
 FAN_OK, TEMP_OK = 55, 72                 # wylacz tryb chlodzenia / koniec pauzy
 FAN_STOP, TEMP_STOP = 85, 84             # pauza
-MAX_PAUSE = 2.0                          # s — dluzsza praca miedzy tickami to nie krok GPU (wczytywanie danych itp.)
+MAX_WORK = 30.0                          # s — dluzsza przerwa miedzy tickami to nie praca GPU (wczytywanie modelu itp.)
 
 _last = None
 _installed = False
@@ -111,7 +111,10 @@ def tick():
     now = time.perf_counter()
     if _last is not None:
         work = now - _last
-        if work < MAX_PAUSE * duty / (1 - duty):
+        # Wczesniej: pauza tylko gdy work < MAX_PAUSE * duty / (1 - duty) (= 3 s przy 60%, 1.1 s w trybie chlodzenia).
+        # Przy accumulate_grad_batches=8 krok optymalizatora to ~2.5 s pracy, wiec w trybie chlodzenia (i przy dluzszych
+        # krokach) przerwy znikaly calkiem - karta liczyla bez ograniczenia akurat wtedy, gdy byla goraca.
+        if work < MAX_WORK:
             time.sleep(work * (1.0 / duty - 1.0))
     _last = time.perf_counter()
 
@@ -136,10 +139,13 @@ def install():
 
 
 def callback():
-    """Callback Lightning: tick() po kazdej paczce predict / walidacji (trening obejmuje hak optymalizatora)."""
+    """Callback Lightning: tick() po kazdej paczce treningu / predict / walidacji."""
     import lightning as L
 
     class _Throttle(L.Callback):
+        def on_train_batch_end(self, *a, **k):      # kazda paczka (takze miedzy krokami optymalizatora przy akumulacji)
+            tick()
+
         def on_predict_batch_end(self, *a, **k):
             tick()
 

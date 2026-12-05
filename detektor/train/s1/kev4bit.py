@@ -73,3 +73,23 @@ def memory_report(tag=""):
     p = torch.cuda.max_memory_allocated() / 2**30
     r = torch.cuda.memory_reserved() / 2**30
     return f"[{tag}] VRAM: zajete {a:.2f} GB, szczyt {p:.2f} GB, zarezerwowane {r:.2f} GB"
+
+
+def load_trained(adapter_dir, device="cuda"):
+    """Douczony detektor esejow (zapis KevEssayModule.save_adapter): baza NF4 + nasz LoRA + nasz head.
+    -> (tokenizer, model w trybie eval, meta z essay_head.pt). Rzuca blad, gdy wagi LoRA nie pasuja do modelu."""
+    from pathlib import Path
+    from peft.utils import load_peft_weights, set_peft_model_state_dict
+
+    adapter_dir = Path(adapter_dir)
+    meta = torch.load(adapter_dir / "essay_head.pt", map_location="cpu")
+    tok, model = load_kev(meta["run"], device=device, train=False)
+    weights = load_peft_weights(str(adapter_dir), device=device)
+    res = set_peft_model_state_dict(model.lm, weights)
+    bad = [k for k in getattr(res, "unexpected_keys", []) if "lora" in k]
+    if bad:
+        raise RuntimeError(f"LoRA z {adapter_dir} nie pasuje do modelu: {len(bad)} nieznanych kluczy, np. {bad[:3]}")
+    model.head.load_state_dict(meta["head"])
+    model.head.temperature = float(meta.get("temperature", 1.0))
+    model.eval()
+    return tok, model, meta

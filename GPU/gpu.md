@@ -10,7 +10,7 @@ treningu / ewaluacji w `detektor/`.
 | | limit | jak |
 |---|---|---|
 | pamięć | **6 GB na proces** | `torch.cuda.set_per_process_memory_fraction` przy starcie CUDA; więcej = błąd braku pamięci, a nie zapchana karta |
-| obciążenie | karta liczy najwyżej **~60% czasu** | po każdym kroku optymalizatora (każdy trening, też Lightning) i po każdej paczce bez optymalizatora `gpu.tick()` |
+| obciążenie | karta liczy najwyżej **~60% czasu** | po każdym kroku optymalizatora (każdy trening), w Lightning po każdej paczce (`gpu.callback()`, też przy akumulacji gradientu) i po każdej paczce bez optymalizatora `gpu.tick()`; przerwa zawsze proporcjonalna do pracy (pomijana tylko po > 30 s bez ticku) |
 | temperatura / wentylator | sygnał, **nie sterujemy wentylatorami** | `nvidia-smi` co 5 s: wentylator ≥ 65% albo ≥ 78°C → tryb chłodzenia (~35% czasu) do spadku do ≤ 55% i ≤ 72°C; ≥ 84°C albo wentylator ≥ 85% → pauza do 72°C |
 
 ## Jak pisać kod liczący na GPU

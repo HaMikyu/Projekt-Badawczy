@@ -20,7 +20,7 @@ MODELS = None
 LOAD_ERROR = None
 LOAD_STAGES = [
     ("libs", "Start serwera", 1.0),
-    ("kev", "Kev-0.8B", 6.0),
+    ("kev", "Kev-0.8B (GPU)", 40.0),
 ]
 LOAD_STAGE = 0
 LOAD_STARTED = time.monotonic()
@@ -133,6 +133,7 @@ class Handler(BaseHTTPRequestHandler):
                 "ok": True,
                 "ready": MODELS is not None,
                 "kev_loaded": bool(MODELS and MODELS.get("ready")),
+                "model": MODELS.get("name") if MODELS else None,
                 "error": LOAD_ERROR.strip().splitlines()[-1] if LOAD_ERROR else None,
                 "loading": None if (MODELS is not None or LOAD_ERROR) else loading_info(),
             })
@@ -171,6 +172,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
         if path == "/api/shutdown":
+            if self.client_address[0] not in ("127.0.0.1", "::1"):
+                self.send_json(403, {"error": "Serwer mozna zamknac tylko z tego komputera."})
+                return
             self.send_json(200, {"ok": True})
             request_shutdown("przycisk Zamknij")
             return
@@ -197,23 +201,55 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(500, {"error": f"Blad analizy: {exc}"})
 
 
+def lan_ips():
+    ips = set()
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ips.add(info[4][0])
+    except OSError:
+        pass
+    try:                                    # adres trasy domyslnej (nic nie jest wysylane)
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("10.255.255.255", 1))
+        ips.add(s.getsockname()[0])
+        s.close()
+    except OSError:
+        pass
+    return sorted(ip for ip in ips if not ip.startswith("127."))
+
+
 def main():
-    log("START")
+    """python server.py         - okno na tym komputerze (zamyka sie razem z oknem)
+    python server.py --lan   - serwer dla telefonu w tej samej sieci Wi-Fi (0.0.0.0:8000, dziala do Ctrl+C)"""
+    import sys
+    lan = "--lan" in sys.argv
+    log("START" + (" (LAN)" if lan else ""))
     if not port_free(HOST, PORT):
         log(f"Port {PORT} zajety")
+        print(f"Port {PORT} zajety - serwer juz dziala?")
         return
-    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    server = ThreadingHTTPServer(("0.0.0.0" if lan else HOST, PORT), Handler)
     server.daemon_threads = True
     threading.Thread(target=server.serve_forever, daemon=True).start()
     log(f"Listening on {URL}")
     threading.Thread(target=load_models_background, daemon=True).start()
-    threading.Thread(target=watchdog, daemon=True).start()
+    if lan:
+        print("Detektor AI - serwer dla telefonu. W aplikacji na Androidzie wpisz jeden z adresow:", flush=True)
+        for ip in lan_ips():
+            print(f"   http://{ip}:{PORT}", flush=True)
+        print("Telefon musi byc w tej samej sieci Wi-Fi. Zatrzymanie: Ctrl+C.", flush=True)
+    else:
+        threading.Thread(target=watchdog, daemon=True).start()
+        try:
+            import webbrowser
+            webbrowser.open(URL)
+        except Exception:
+            pass
     try:
-        import webbrowser
-        webbrowser.open(URL)
-    except Exception:
-        pass
-    SHUTDOWN.wait()
+        while not SHUTDOWN.wait(1):
+            pass
+    except KeyboardInterrupt:
+        request_shutdown("Ctrl+C")
     time.sleep(0.2)
     server.shutdown()
     server.server_close()

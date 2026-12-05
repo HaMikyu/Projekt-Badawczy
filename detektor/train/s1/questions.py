@@ -19,4 +19,4 @@ ESSAY_Q = {
     },
 }
 
-QUESTION_IDS = ["ai_generated", "origin"]
+QUESTION_IDS = ["ai_generated"]
